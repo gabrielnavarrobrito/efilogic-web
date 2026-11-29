@@ -49,4 +49,3 @@ jobs:
             **/.git*/**
             **/node_modules/**
             backup_wp/**
-            .htaccess
