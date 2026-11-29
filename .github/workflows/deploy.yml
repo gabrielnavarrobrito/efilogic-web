@@ -1,0 +1,52 @@
+name: Build & Deploy to Dinahosting
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          # package.json exige Node >= 22.
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Lint y tests
+        run: |
+          npm run lint
+          npm test
+
+      - name: Build producción
+        run: npm run build
+
+      - name: Deploy por FTP
+        uses: SamKirkland/FTP-Deploy-Action@4.3.4
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # La web estática está en dist/client; dist/server no se publica.
+          local-dir: ./dist/client/
+          server-dir: /www/
+          protocol: ftps
+          port: 21
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            backup_wp/**
+            .htaccess
