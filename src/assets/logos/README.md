@@ -1,6 +1,6 @@
 # Logos de marcas hoteleras
 
-Esta sección de la web ("La confianza de los líderes del sector", en la
+Esta sección de la web ("La confianza de líderes del sector", en la
 portada) muestra el logo real de cada cadena cuando hay un archivo aquí, y
 si no, su nombre en texto. Todos los logos se fuerzan a color negro
 automáticamente (filtro `logo-mono` en `styles.css`), así que no hace falta

@@ -2,8 +2,8 @@
 //
 // Cómo subir una foto:
 // 1. Busca en este archivo el "slot" (hueco) que quieres rellenar, por ejemplo
-//    SLOTS.proyectos("hd-sensarena").hero
-// 2. Fíjate en la ruta de archivo que indica (p. ej. "proyectos/hd-sensarena/hero").
+//    SLOTS.proyectos("melia-habana").hero
+// 2. Fíjate en la ruta de archivo que indica (p. ej. "proyectos/melia-habana/hero").
 // 3. Guarda tu foto en src/assets/images/<esa-ruta>.jpg (también valen .jpeg, .png o .webp).
 // 4. Listo: no hay que tocar ningún componente. Si el archivo no existe todavía,
 //    la web muestra automáticamente un marcador gris en su lugar.
@@ -46,12 +46,6 @@ export function getFolderImages(folder: string): { key: string; url: string }[] 
 export const SLOTS = {
   servicios: (slug: string) => `servicios/${slug}`,
   comoTrabajamos: (anchor: string) => `como-trabajamos/${anchor}`,
-  paraDisenadores: {
-    detalle: "para-disenadores/detalle",
-  },
-  paraComprasYPm: {
-    lobby: "para-compras-y-pm/lobby",
-  },
   sobreEfilogic: {
     restaurante: "sobre-efilogic/restaurante",
   },

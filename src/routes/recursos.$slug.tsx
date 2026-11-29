@@ -48,10 +48,7 @@ function Page() {
   return (
     <>
       <article>
-        <PageHero
-          crumbs={[{ label: "Recursos", to: "/recursos" }, { label: r.title }]}
-          title={r.title}
-        />
+        <PageHero title={r.title} />
         <div className="wrap section-y grid gap-16 md:grid-cols-12">
           <div className="space-y-6 md:col-span-7">
             {r.body.map((p, i) => (

@@ -28,7 +28,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
             router.invalidate();
             reset();
           }}
-          className="btn btn-secondary"
+          className="btn-link"
         >
           Intentar de nuevo
         </button>

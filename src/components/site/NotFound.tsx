@@ -8,7 +8,7 @@ export function NotFound() {
       <p className="t-lead mt-6 measure">
         Puede que se haya movido. Vuelve al inicio para seguir explorando.
       </p>
-      <Link to="/" className="btn btn-secondary mt-10">
+      <Link to="/" className="btn-link mt-10">
         Volver al inicio
       </Link>
     </section>

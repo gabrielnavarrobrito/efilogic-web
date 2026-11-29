@@ -9,7 +9,7 @@ export const Route = createFileRoute("/proyectos/")({
     seo({
       title: "Proyectos FF&E hoteleros · Casos | Efilogic",
       description:
-        "Casos de FF&E para aperturas y renovaciones hoteleras: reto, solución y resultado de cada proyecto contract.",
+        "Proyectos de FF&E para aperturas y renovaciones hoteleras: cómo se equipó cada hotel, del primer plano a la llegada del primer huésped.",
       path: "/proyectos",
       crumbs: [{ name: "Proyectos", path: "/proyectos" }],
     }),
@@ -19,10 +19,7 @@ export const Route = createFileRoute("/proyectos/")({
 function Page() {
   return (
     <>
-      <PageHero
-        crumbs={[{ label: "Proyectos" }]}
-        title="Hoteles abiertos en fecha, idénticos a su diseño."
-      />
+      <PageHero title="Proyectos" />
       <section className="bg-blanco pb-20 md:pb-28">
         <ul className="wrap grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-16">
           {PROJECTS.map((c) => (

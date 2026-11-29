@@ -1,5 +1,5 @@
-import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { PROJECTS, projectMeta } from "@/content/site";
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { PROJECTS } from "@/content/site";
 import { SLOTS, getFolderImages, getSlotImage } from "@/content/images";
 
 const FIXED = [
@@ -8,8 +8,9 @@ const FIXED = [
   { key: "zonaComun", label: "Zona común" },
   { key: "restaurante", label: "Restaurante" },
 ] as const;
-import { EditorialImage, PageHero, PrimaryCTA, Stat } from "@/components/site/primitives";
+import { EditorialImage, PrimaryCTA, Stat } from "@/components/site/primitives";
 import { seo } from "@/lib/seo";
+import { ProjectsFeed } from "@/components/site/ProjectsFeed";
 
 export const Route = createFileRoute("/proyectos/$slug")({
   loader: ({ params }) => {
@@ -41,6 +42,7 @@ export const Route = createFileRoute("/proyectos/$slug")({
 function Page() {
   const { project: c } = Route.useLoaderData();
   const slots = SLOTS.proyectos(c.slug);
+  const heroSrc = getSlotImage(slots.hero);
   // Galería: primero los huecos fijos que tengan foto, después la carpeta galeria/.
   const gallery = [
     ...FIXED.flatMap((f) => {
@@ -54,38 +56,41 @@ function Page() {
   ];
   return (
     <>
-      <PageHero
-        crumbs={[{ label: "Proyectos", to: "/proyectos" }, { label: c.name }]}
-        title={c.name}
-      />
-      <div className="wrap -mt-2">
-        <EditorialImage
-          alt={`Vista general de ${c.name}`}
-          caption={`${c.name} · ${projectMeta(c)}`}
-          ratio="16/8"
-          className="mt-0"
-          slot={SLOTS.proyectos(c.slug).hero}
-        />
-      </div>
+      {/* Foto a sangre como en la portada, con el nombre y el resumen abajo a la izquierda. */}
+      <section className="home-hero relative isolate overflow-hidden bg-grafito text-blanco">
+        {heroSrc && (
+          <img
+            src={heroSrc}
+            alt={`Vista general de ${c.name}, ${c.location}`}
+            fetchPriority="high"
+            className="absolute inset-0 -z-20 h-full w-full object-cover"
+          />
+        )}
+        <div aria-hidden className="hero-shade-soft absolute inset-0 -z-10" />
+        <div aria-hidden className="hero-vignette absolute inset-0 -z-10" />
+        <div className="wrap flex h-full flex-col justify-end pb-10 pt-28 md:pb-16 md:pt-48">
+          <h1 className="hero-rise max-w-[760px] text-[28px] font-medium leading-[1.12] sm:text-[38px] md:text-[46px] lg:text-[56px]">
+            {c.name}
+          </h1>
+          <p
+            className="hero-rise mt-6 max-w-[560px] text-[15px] font-medium leading-snug md:mt-8 lg:text-[17px]"
+            style={{ animationDelay: "350ms" }}
+          >
+            {c.summary}
+          </p>
+        </div>
+      </section>
       <section className="bg-blanco section-y">
         <div className="wrap grid gap-16 md:grid-cols-12">
-          <div className="space-y-14 md:col-span-7">
-            {(
-              [
-                ["Reto", c.reto],
-                ["Solución", c.solucion],
-                ["Resultado", c.resultado],
-              ] as const
-            ).map(([k, v]) => (
-              <div key={k} className="border-t border-grafito pt-6">
-                <h2 className="t-h3">{k}</h2>
-                <p className="mt-4 measure">{v}</p>
-              </div>
+          {/* Relato del proyecto, sin apartados. */}
+          <div className="space-y-5 text-[16px] leading-relaxed md:col-span-7 md:text-[17px]">
+            {c.story.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <div className="grid content-start gap-10 md:col-span-4 md:col-start-9">
+          <div className="grid content-start gap-6 md:col-span-3 md:col-start-10">
             {c.figures.map((f) => (
-              <Stat key={f.label} {...f} />
+              <Stat key={f.label} {...f} compact />
             ))}
           </div>
         </div>
@@ -115,14 +120,13 @@ function Page() {
               ))}
             </div>
           )}
-          <div className="mt-16 flex flex-wrap items-center gap-8">
+          <div className="mt-16">
             <PrimaryCTA />
-            <Link to="/proyectos" className="link-text font-medium">
-              Ver más proyectos
-            </Link>
           </div>
         </div>
       </section>
+      {/* key: al pasar a otro proyecto, el muro vuelve a empezar. */}
+      <ProjectsFeed key={c.slug} currentSlug={c.slug} />
     </>
   );
 }

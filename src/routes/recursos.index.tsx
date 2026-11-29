@@ -20,7 +20,7 @@ export const Route = createFileRoute("/recursos/")({
 function Page() {
   return (
     <>
-      <PageHero crumbs={[{ label: "Recursos" }]} title="Conocimiento para tu próxima apertura." />
+      <PageHero title="Conocimiento para tu próxima apertura." />
       <section className="bg-blanco section-y">
         <div className="wrap grid gap-6 md:grid-cols-3">
           {RESOURCES.map((r) => (

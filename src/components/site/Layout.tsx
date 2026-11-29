@@ -2,18 +2,54 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { useEffect, useState, type FocusEvent } from "react";
 import { Logo } from "./Logo";
-import { LEGAL_LINKS, MENU, SEDE, SOCIALS, SEARCH_PAGES } from "@/content/site";
+import {
+  LEGAL_LINKS,
+  MENU,
+  PROJECTS,
+  SEDE,
+  SOCIALS,
+  SEARCH_PAGES,
+  type MenuLink,
+} from "@/content/site";
 import { cn } from "@/lib/utils";
+
+// Desplegables de escritorio: qué enlaces muestra cada uno y cuántos van por
+// columna. Las columnas se rellenan de arriba abajo.
+const MEGA_MENUS: Record<string, { items: MenuLink[]; perColumn: number }> = {
+  Soluciones: {
+    items: MENU.find((m) => m.label === "Soluciones")?.children ?? [],
+    perColumn: 2,
+  },
+  Nosotros: {
+    items: MENU.find((m) => m.label === "Nosotros")?.children ?? [],
+    perColumn: 1,
+  },
+  Proyectos: {
+    items: PROJECTS.map((p) => ({ label: p.name, to: `/proyectos/${p.slug}` })),
+    // Tres por columna; si hay más de 12 proyectos, se alargan las columnas
+    // para no pasar de cuatro.
+    perColumn: Math.max(3, Math.ceil(PROJECTS.length / 4)),
+  },
+};
+
+function toColumns<T>(items: T[], perColumn: number): T[][] {
+  const cols: T[][] = [];
+  for (let i = 0; i < items.length; i += perColumn) cols.push(items.slice(i, i + perColumn));
+  return cols;
+}
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [scrolled, setScrolled] = useState(false);
-  // Desplegable de escritorio abierto: el header toma su mismo color.
-  const [megaOpen, setMegaOpen] = useState(false);
+  // Desplegable de escritorio abierto (por etiqueta): el header toma su color.
+  const [mega, setMega] = useState<string | null>(null);
+  const megaOpen = mega !== null;
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const isHome = pathname === "/";
+  // Páginas con foto a sangre arriba (portada y fichas de proyecto): el header
+  // flota transparente sobre la foto hasta que se hace scroll.
+  const overHero = pathname === "/" || /^\/proyectos\/[^/]+$/.test(pathname);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -24,15 +60,15 @@ export function Header() {
   useEffect(() => {
     setOpen(false);
     setSearchOpen(false);
-    setMegaOpen(false);
+    setMega(null);
   }, [pathname]);
 
   const closeMega = () => {
-    setMegaOpen(false);
+    setMega(null);
     (document.activeElement as HTMLElement | null)?.blur();
   };
 
-  const transparent = isHome && !scrolled && !open && !searchOpen && !megaOpen;
+  const transparent = overHero && !scrolled && !open && !searchOpen && !megaOpen;
   const results = SEARCH_PAGES.filter((p) =>
     p.label.toLowerCase().includes(query.trim().toLowerCase()),
   );
@@ -41,11 +77,13 @@ export function Header() {
     <header
       className={cn(
         "top-0 z-50 w-full transition-colors duration-300",
-        isHome ? "fixed" : "sticky",
+        overHero ? "fixed" : "sticky",
+        // Aire por encima del header, salvo sobre foto a sangre al hacer scroll.
+        !(overHero && scrolled) && "pt-4 md:pt-6",
         megaOpen
-          ? cn("bg-grafito text-blanco", isHome && !scrolled && "pt-4 md:pt-6")
+          ? "bg-grafito text-blanco"
           : transparent
-            ? "bg-transparent pt-4 text-blanco md:pt-6"
+            ? "bg-transparent text-blanco"
             : "bg-blanco text-grafito",
       )}
     >
@@ -56,81 +94,68 @@ export function Header() {
 
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-8">
-            {MENU.map((m) => (
-              <li
-                key={m.label}
-                className="group"
-                {...(m.children && m.label !== "Nosotros"
-                  ? {
-                      onMouseEnter: () => setMegaOpen(true),
-                      onMouseLeave: () => setMegaOpen(false),
-                      onFocus: () => setMegaOpen(true),
-                      onBlur: (e: FocusEvent<HTMLLIElement>) => {
-                        if (!e.currentTarget.contains(e.relatedTarget)) setMegaOpen(false);
-                      },
-                    }
-                  : {})}
-              >
-                {m.label === "Contacto" ? (
+            {MENU.map((m) => {
+              const panel = MEGA_MENUS[m.label];
+              const isOpen = mega === m.label;
+              return (
+                <li
+                  key={m.label}
+                  {...(panel
+                    ? {
+                        onMouseEnter: () => setMega(m.label),
+                        onMouseLeave: () => setMega(null),
+                        onFocus: () => setMega(m.label),
+                        onBlur: (e: FocusEvent<HTMLLIElement>) => {
+                          if (!e.currentTarget.contains(e.relatedTarget)) setMega(null);
+                        },
+                      }
+                    : {})}
+                >
                   <Link
                     to={m.to}
-                    className="ml-2 inline-flex items-center bg-ambar px-6 py-3 text-[14px] font-semibold text-grafito transition-colors duration-300 hover:bg-grafito hover:text-blanco"
+                    onClick={closeMega}
+                    className="flex items-center gap-1.5 py-6 text-[15px] font-semibold"
+                    activeOptions={{ exact: m.to === "/" }}
                   >
-                    {m.label}
+                    <span className={cn("draw-line", isOpen && "is-drawn")}>{m.label}</span>
                   </Link>
-                ) : (
-                  <>
-                    <Link
-                      to={m.to}
-                      onClick={closeMega}
-                      className="flex items-center gap-1.5 py-6 text-[14px] font-semibold capitalize"
-                      activeOptions={{ exact: m.to === "/" }}
-                    >
-                      <span
-                        className={cn(
-                          "draw-line",
-                          m.children && m.label !== "Nosotros" && megaOpen && "is-drawn",
-                        )}
-                      >
-                        {m.label}
-                      </span>
-                      {m.children && m.label !== "Nosotros" && (
-                        <ChevronDown strokeWidth={1.5} className="h-4 w-4" aria-hidden />
+                  {panel && (
+                    // Visibilidad por estado (no por :hover) para poder cerrarlo al
+                    // pulsar un enlace aunque el ratón siga encima.
+                    <div
+                      className={cn(
+                        "absolute inset-x-0 top-full bg-grafito text-blanco transition-opacity duration-300",
+                        isOpen ? "visible opacity-100" : "invisible opacity-0",
                       )}
-                    </Link>
-                    {m.children && m.label !== "Nosotros" && (
-                      // Visibilidad por estado (no por :hover) para poder cerrarlo al
-                      // pulsar un enlace aunque el ratón siga encima.
-                      <div
-                        className={cn(
-                          "absolute inset-x-0 top-full bg-grafito text-blanco transition-opacity duration-300",
-                          megaOpen ? "visible opacity-100" : "invisible opacity-0",
-                        )}
-                      >
-                        <div className="wrap flex gap-16 py-12">
-                          <p className="w-48 shrink-0 border-r border-line-inverse pr-10 text-[15px] font-semibold">
-                            {m.label}
-                          </p>
-                          <ul className="grid flex-1 grid-cols-2 gap-x-16 gap-y-5 xl:grid-cols-4">
-                            {m.children.map((c) => (
-                              <li key={c.to}>
-                                <Link
-                                  to={c.to}
-                                  onClick={closeMega}
-                                  className="draw-line text-[17px] font-medium"
-                                >
-                                  {c.label}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
+                    >
+                      <div className="wrap flex gap-16 py-12">
+                        <p className="w-48 shrink-0 border-r border-line-inverse pr-10 text-[15px] font-semibold">
+                          {m.label}
+                        </p>
+                        <div className="grid flex-1 grid-cols-4 gap-x-12">
+                          {toColumns(panel.items, panel.perColumn).map((col, ci) => (
+                            <ul key={ci} className="space-y-5">
+                              {col.map((c) => (
+                                <li key={c.label}>
+                                  <Link
+                                    to={c.to}
+                                    {...(c.hash ? { hash: c.hash } : {})}
+                                    onClick={closeMega}
+                                    className="draw-line text-[17px] font-medium"
+                                  >
+                                    {c.label}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          ))}
                         </div>
                       </div>
-                    )}
-                  </>
-                )}
-              </li>
-            ))}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
@@ -214,11 +239,15 @@ export function Header() {
                 <Link to={m.to} className="block py-3 text-[18px] font-semibold">
                   {m.label}
                 </Link>
-                {m.children && m.label !== "Nosotros" && (
+                {m.children && (
                   <ul className="pb-2 pl-4">
                     {m.children.map((c) => (
-                      <li key={c.to}>
-                        <Link to={c.to} className="block py-2 text-[16px]">
+                      <li key={c.label}>
+                        <Link
+                          to={c.to}
+                          {...(c.hash ? { hash: c.hash } : {})}
+                          className="block py-2 text-[16px]"
+                        >
                           {c.label}
                         </Link>
                       </li>
@@ -251,8 +280,8 @@ export function Footer() {
                 <p className="t-eyebrow mb-5">{m.label}</p>
                 <ul className="space-y-3 text-[15px]">
                   {m.children?.map((c) => (
-                    <li key={c.to}>
-                      <Link to={c.to} className="draw-line">
+                    <li key={c.label}>
+                      <Link to={c.to} {...(c.hash ? { hash: c.hash } : {})} className="draw-line">
                         {c.label}
                       </Link>
                     </li>

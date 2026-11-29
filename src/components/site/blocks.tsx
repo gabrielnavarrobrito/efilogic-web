@@ -98,17 +98,11 @@ export function ProjectCard({ c }: { c: CaseT }) {
             <span className="t-eyebrow opacity-60">Imagen de proyecto · sustituir</span>
           </div>
         )}
-        <span
-          aria-hidden
-          className="absolute bottom-0 left-0 h-[3px] w-full origin-left scale-x-0 bg-ambar transition-transform duration-500 ease-out group-hover:scale-x-100"
-        />
       </div>
       <h2 className="mt-6 text-[22px] font-semibold leading-snug md:text-[26px]">
         <span className="draw-line">{c.name}</span>
       </h2>
-      <p className="mt-1.5 text-[15px] text-grafito/60 md:text-[16px]">
-        {[c.location, c.type].filter(Boolean).join(" · ")}
-      </p>
+      <p className="mt-1.5 text-[15px] text-grafito/60 md:text-[16px]">{c.location}</p>
     </Link>
   );
 }
@@ -216,7 +210,7 @@ export function ContactForm() {
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="grid gap-10 md:grid-cols-2">
+    <form onSubmit={onSubmit} noValidate className="grid gap-6 md:grid-cols-2">
       {/* Campo trampa anti-spam: invisible para personas, los bots suelen rellenarlo. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label htmlFor="website">No rellenar</label>
@@ -286,7 +280,7 @@ export function ContactForm() {
           <textarea
             id="descripcion"
             name="descripcion"
-            rows={5}
+            rows={3}
             maxLength={3000}
             className="field resize-y"
             placeholder="Hotel, número de habitaciones, ubicación y fecha de apertura prevista"
@@ -295,7 +289,7 @@ export function ContactForm() {
         )}
       </div>
       <div className="flex flex-col items-start gap-4 md:col-span-2">
-        <button type="submit" className="btn btn-primary" disabled={status === "sending"}>
+        <button type="submit" className="btn-link" disabled={status === "sending"}>
           {status === "sending" ? "Enviando…" : "Hablemos de tu proyecto"}
         </button>
         {status === "error" && (

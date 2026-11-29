@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ENTITY, FAQ, SERVICES, SERVICES_INTRO } from "@/content/site";
+import { ENTITY, FAQ, SERVICES_INTRO, SOLUTIONS } from "@/content/site";
 import { SLOTS } from "@/content/images";
 import { EditorialImage, PageHero, PrimaryCTA, Reveal } from "@/components/site/primitives";
 import { FaqList } from "@/components/site/blocks";
@@ -8,16 +8,16 @@ import { faqLd, seo } from "@/lib/seo";
 export const Route = createFileRoute("/servicios-ffe")({
   head: () =>
     seo({
-      title: "Gestión integral FF&E · Equipamiento hotelero llave en mano | Efilogic",
+      title: "Soluciones FF&E · Equipamiento hotelero a medida | Efilogic",
       description: SERVICES_INTRO.lead,
       path: "/servicios-ffe",
-      crumbs: [{ name: "Servicios FF&E", path: "/servicios-ffe" }],
+      crumbs: [{ name: "Soluciones", path: "/servicios-ffe" }],
       jsonLd: [
-        ...SERVICES.map((s) => ({
+        ...SOLUTIONS.map((s) => ({
           "@context": "https://schema.org",
           "@type": "Service",
           name: s.title,
-          description: s.long,
+          description: s.short,
           serviceType: "FF&E hotelero",
           provider: { "@type": "Organization", name: "Efilogic", description: ENTITY },
         })),
@@ -27,22 +27,28 @@ export const Route = createFileRoute("/servicios-ffe")({
   component: Page,
 });
 
-// Tamaños variados: 7+5 llenan la fila, el tercero va de banner ancho.
-const SERVICES_LAYOUT = ["md:col-span-7", "md:col-span-5", "md:col-span-12"];
-const SERVICES_LAYOUT_RATIO = ["4/3", "3/4", "21/9"];
+// Tamaños variados: cada fila suma 12 columnas y alterna ancha y estrecha.
+const SOLUTIONS_LAYOUT = [
+  { span: "md:col-span-7", ratio: "4/3" },
+  { span: "md:col-span-5", ratio: "4/5" },
+  { span: "md:col-span-5", ratio: "4/5" },
+  { span: "md:col-span-7", ratio: "4/3" },
+  { span: "md:col-span-7", ratio: "4/3" },
+  { span: "md:col-span-5", ratio: "4/5" },
+];
 
 function Page() {
   return (
     <>
-      <PageHero crumbs={[{ label: "Servicios FF&E" }]} title={SERVICES_INTRO.title} />
+      <PageHero title={SERVICES_INTRO.title} />
       <section className="bg-blanco section-y">
         <div className="wrap grid gap-x-6 gap-y-14 md:grid-cols-12">
-          {SERVICES.map((s, i) => (
-            <Reveal key={s.slug} className={SERVICES_LAYOUT[i]!}>
+          {SOLUTIONS.map((s, i) => (
+            <Reveal key={s.slug} className={SOLUTIONS_LAYOUT[i]!.span}>
               <div id={s.slug} className="scroll-mt-24">
                 <EditorialImage
                   alt={`${s.title} en un hotel terminado`}
-                  ratio={SERVICES_LAYOUT_RATIO[i]!}
+                  ratio={SOLUTIONS_LAYOUT[i]!.ratio}
                   slot={SLOTS.servicios(s.slug)}
                 />
                 <p className="t-eyebrow mt-5">{String(i + 1).padStart(2, "0")}</p>
@@ -60,12 +66,9 @@ function Page() {
           ))}
         </div>
       </section>
-      <section className="bg-crema">
-        <div className="wrap py-16 text-center md:py-20">
-          <p className="t-quote mx-auto max-w-2xl">{SERVICES_INTRO.cierre}</p>
-          <div className="mt-8 flex justify-center">
-            <PrimaryCTA />
-          </div>
+      <section className="bg-blanco">
+        <div className="wrap flex justify-center py-14 md:py-20">
+          <PrimaryCTA />
         </div>
       </section>
       <section className="bg-blanco section-y">

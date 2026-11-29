@@ -135,8 +135,8 @@
 
 /* Typography */
 @utility t-h1 {
-  font-weight: 600;
-  font-size: 2.5rem;
+  font-weight: 500;
+  font-size: 2.1rem;
   line-height: 1.1;
   letter-spacing: 0;
 }
@@ -178,7 +178,7 @@
 
 @media (min-width: 768px) {
   .t-h1 {
-    font-size: 3.75rem;
+    font-size: 3rem;
   }
   .t-h2 {
     font-size: 2.75rem;
@@ -242,6 +242,14 @@
 }
 .hero-shade-soft {
   background: var(--hero-shade-soft);
+}
+/* Degradado inferior de los bloques con título sobre la foto. */
+.tile-shade {
+  background: linear-gradient(
+    180deg,
+    transparent 40%,
+    color-mix(in srgb, var(--grafito) 72%, transparent)
+  );
 }
 /* Viñeteado negro sutil en los bordes del hero para ayudar a leer el texto. */
 .hero-vignette {
@@ -347,55 +355,46 @@
   padding-block: clamp(48px, 6vw, 88px);
 }
 
+/* Lo que sigue al título de una página interior arranca sin su relleno
+   superior: el espacio bajo el título lo marca la propia cabecera. */
+.page-hero + * {
+  padding-top: 0;
+}
+
 /* Buttons */
-@utility btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 18px 36px;
+/* Botón sin caja: texto en mayúsculas subrayado en ámbar. Al pasar el ratón
+   un trazo grafito se dibuja de izquierda a derecha encima del ámbar (mismo
+   recurso de degradados que draw-line). Es el estilo de todos los botones. */
+@utility btn-link {
+  display: inline-block;
+  padding-bottom: 8px;
   font-weight: 600;
   font-size: 14px;
-  line-height: 1;
-  letter-spacing: 0.06em;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition:
-    background-color 300ms ease-out,
-    color 300ms ease-out,
-    border-color 300ms ease-out;
+  text-decoration: none;
+  background-color: transparent;
+  background-image:
+    linear-gradient(var(--grafito), var(--grafito)), linear-gradient(var(--ambar), var(--ambar));
+  background-repeat: no-repeat;
+  background-position:
+    0 100%,
+    0 100%;
+  background-size:
+    0% 2px,
+    100% 2px;
   cursor: pointer;
+  transition: background-size 450ms cubic-bezier(0.16, 1, 0.3, 1);
+  &:hover,
+  &:focus-visible {
+    background-size:
+      100% 2px,
+      100% 2px;
+  }
   &:disabled {
+    cursor: default;
     opacity: 0.6;
-    cursor: not-allowed;
-  }
-}
-@utility btn-primary {
-  background: var(--ambar);
-  color: var(--grafito);
-  border: 1.5px solid var(--ambar);
-  &:hover {
-    background: var(--grafito);
-    border-color: var(--grafito);
-    color: var(--blanco);
-  }
-}
-@utility btn-primary-dark {
-  background: var(--ambar);
-  color: var(--grafito);
-  border: 1.5px solid var(--ambar);
-  &:hover {
-    background: var(--blanco);
-    border-color: var(--blanco);
-    color: var(--grafito);
-  }
-}
-@utility btn-secondary {
-  background: transparent;
-  color: var(--grafito);
-  border: 1.5px solid var(--grafito);
-  &:hover {
-    background: var(--grafito);
-    color: var(--blanco);
   }
 }
 /* Subrayados al pasar el ratón: el trazo ámbar se dibuja de izquierda a
@@ -475,14 +474,14 @@
   background: transparent;
   border: 0;
   border-bottom: 1px solid var(--line-strong);
-  padding: 12px 0 10px;
-  font-size: 17px;
+  padding: 10px 0 8px;
+  font-size: 16px;
   color: var(--grafito);
   transition: border-color 250ms ease-out;
   &:focus {
     outline: none;
     border-bottom: 2px solid var(--ambar);
-    padding-bottom: 9px;
+    padding-bottom: 7px;
   }
 }
 

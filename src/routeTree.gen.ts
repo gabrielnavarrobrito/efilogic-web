@@ -12,10 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
-import { Route as ComoTrabajamosRouteImport } from './routes/como-trabajamos'
 import { Route as ContactoRouteImport } from './routes/contacto'
-import { Route as ParaComprasYPmRouteImport } from './routes/para-compras-y-pm'
-import { Route as ParaDisenadoresRouteImport } from './routes/para-disenadores'
 import { Route as PoliticaDeCookiesRouteImport } from './routes/politica-de-cookies'
 import { Route as PoliticaDePrivacidadRouteImport } from './routes/politica-de-privacidad'
 import { Route as ServiciosFfeRouteImport } from './routes/servicios-ffe'
@@ -41,24 +38,9 @@ const AvisoLegalRoute = AvisoLegalRouteImport.update({
   path: '/aviso-legal',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ComoTrabajamosRoute = ComoTrabajamosRouteImport.update({
-  id: '/como-trabajamos',
-  path: '/como-trabajamos',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ContactoRoute = ContactoRouteImport.update({
   id: '/contacto',
   path: '/contacto',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ParaComprasYPmRoute = ParaComprasYPmRouteImport.update({
-  id: '/para-compras-y-pm',
-  path: '/para-compras-y-pm',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ParaDisenadoresRoute = ParaDisenadoresRouteImport.update({
-  id: '/para-disenadores',
-  path: '/para-disenadores',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PoliticaDeCookiesRoute = PoliticaDeCookiesRouteImport.update({
@@ -111,10 +93,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/aviso-legal': typeof AvisoLegalRoute
-  '/como-trabajamos': typeof ComoTrabajamosRoute
   '/contacto': typeof ContactoRoute
-  '/para-compras-y-pm': typeof ParaComprasYPmRoute
-  '/para-disenadores': typeof ParaDisenadoresRoute
   '/politica-de-cookies': typeof PoliticaDeCookiesRoute
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/servicios-ffe': typeof ServiciosFfeRoute
@@ -129,10 +108,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/aviso-legal': typeof AvisoLegalRoute
-  '/como-trabajamos': typeof ComoTrabajamosRoute
   '/contacto': typeof ContactoRoute
-  '/para-compras-y-pm': typeof ParaComprasYPmRoute
-  '/para-disenadores': typeof ParaDisenadoresRoute
   '/politica-de-cookies': typeof PoliticaDeCookiesRoute
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/servicios-ffe': typeof ServiciosFfeRoute
@@ -148,10 +124,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/404': typeof R404Route
   '/aviso-legal': typeof AvisoLegalRoute
-  '/como-trabajamos': typeof ComoTrabajamosRoute
   '/contacto': typeof ContactoRoute
-  '/para-compras-y-pm': typeof ParaComprasYPmRoute
-  '/para-disenadores': typeof ParaDisenadoresRoute
   '/politica-de-cookies': typeof PoliticaDeCookiesRoute
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/servicios-ffe': typeof ServiciosFfeRoute
@@ -168,10 +141,7 @@ export interface FileRouteTypes {
     | '/'
     | '/404'
     | '/aviso-legal'
-    | '/como-trabajamos'
     | '/contacto'
-    | '/para-compras-y-pm'
-    | '/para-disenadores'
     | '/politica-de-cookies'
     | '/politica-de-privacidad'
     | '/servicios-ffe'
@@ -186,10 +156,7 @@ export interface FileRouteTypes {
     | '/'
     | '/404'
     | '/aviso-legal'
-    | '/como-trabajamos'
     | '/contacto'
-    | '/para-compras-y-pm'
-    | '/para-disenadores'
     | '/politica-de-cookies'
     | '/politica-de-privacidad'
     | '/servicios-ffe'
@@ -204,10 +171,7 @@ export interface FileRouteTypes {
     | '/'
     | '/404'
     | '/aviso-legal'
-    | '/como-trabajamos'
     | '/contacto'
-    | '/para-compras-y-pm'
-    | '/para-disenadores'
     | '/politica-de-cookies'
     | '/politica-de-privacidad'
     | '/servicios-ffe'
@@ -223,10 +187,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R404Route: typeof R404Route
   AvisoLegalRoute: typeof AvisoLegalRoute
-  ComoTrabajamosRoute: typeof ComoTrabajamosRoute
   ContactoRoute: typeof ContactoRoute
-  ParaComprasYPmRoute: typeof ParaComprasYPmRoute
-  ParaDisenadoresRoute: typeof ParaDisenadoresRoute
   PoliticaDeCookiesRoute: typeof PoliticaDeCookiesRoute
   PoliticaDePrivacidadRoute: typeof PoliticaDePrivacidadRoute
   ServiciosFfeRoute: typeof ServiciosFfeRoute
@@ -261,32 +222,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AvisoLegalRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/como-trabajamos': {
-      id: '/como-trabajamos'
-      path: '/como-trabajamos'
-      fullPath: '/como-trabajamos'
-      preLoaderRoute: typeof ComoTrabajamosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/contacto': {
       id: '/contacto'
       path: '/contacto'
       fullPath: '/contacto'
       preLoaderRoute: typeof ContactoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/para-compras-y-pm': {
-      id: '/para-compras-y-pm'
-      path: '/para-compras-y-pm'
-      fullPath: '/para-compras-y-pm'
-      preLoaderRoute: typeof ParaComprasYPmRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/para-disenadores': {
-      id: '/para-disenadores'
-      path: '/para-disenadores'
-      fullPath: '/para-disenadores'
-      preLoaderRoute: typeof ParaDisenadoresRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/politica-de-cookies': {
@@ -359,10 +299,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R404Route: R404Route,
   AvisoLegalRoute: AvisoLegalRoute,
-  ComoTrabajamosRoute: ComoTrabajamosRoute,
   ContactoRoute: ContactoRoute,
-  ParaComprasYPmRoute: ParaComprasYPmRoute,
-  ParaDisenadoresRoute: ParaDisenadoresRoute,
   PoliticaDeCookiesRoute: PoliticaDeCookiesRoute,
   PoliticaDePrivacidadRoute: PoliticaDePrivacidadRoute,
   ServiciosFfeRoute: ServiciosFfeRoute,

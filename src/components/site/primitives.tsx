@@ -35,12 +35,10 @@ export function SectionHeader({
   );
 }
 
-export function PrimaryCTA({ dark = false, className }: { dark?: boolean; className?: string }) {
+/** Llamada a contacto: texto en mayúsculas subrayado en ámbar, sin caja. */
+export function PrimaryCTA({ className }: { className?: string }) {
   return (
-    <Link
-      to="/contacto"
-      className={cn("btn", dark ? "btn-primary-dark" : "btn-primary", className)}
-    >
+    <Link to="/contacto" className={cn("btn-link", className)}>
       {CTA_LABEL}
     </Link>
   );
@@ -184,95 +182,41 @@ export function Reveal({ children, className }: { children: ReactNode; className
   );
 }
 
-export function ProcessSteps({ steps }: { steps: { title: string; text: string }[] }) {
-  return (
-    <ol className="relative grid gap-10 md:grid-cols-6 md:gap-6">
-      <span
-        aria-hidden
-        className="absolute left-0 right-0 top-6 hidden h-px bg-line-strong md:block"
-      />
-      {steps.map((s, i) => {
-        const last = i === steps.length - 1;
-        return (
-          <li key={s.title} className="relative flex gap-5 md:block">
-            <span
-              className={cn(
-                "relative z-10 flex h-12 w-12 shrink-0 items-center justify-center border text-[15px] font-semibold",
-                last
-                  ? "border-ambar bg-ambar text-grafito"
-                  : "border-grafito bg-blanco text-grafito",
-              )}
-            >
-              {String(i + 1).padStart(2, "0")}
-            </span>
-            <div className="md:mt-6">
-              <h3 className="text-[19px] font-semibold leading-snug">{s.title}</h3>
-              <p className="mt-2 text-[16px] leading-relaxed">{s.text}</p>
-            </div>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
 export function Stat({
   value,
   label,
   inverse = false,
+  compact = false,
 }: {
   value: string;
   label: string;
   inverse?: boolean;
+  /** Versión reducida, para columnas laterales. */
+  compact?: boolean;
 }) {
   return (
-    <div className={cn("border-t pt-6", inverse ? "border-line-inverse" : "border-line-strong")}>
-      <p className="t-figure">{value}</p>
-      <p className="t-eyebrow mt-4">{label}</p>
+    <div
+      className={cn(
+        "border-t",
+        compact ? "pt-4" : "pt-6",
+        inverse ? "border-line-inverse" : "border-line-strong",
+      )}
+    >
+      <p className={compact ? "text-[32px] font-light leading-none md:text-[40px]" : "t-figure"}>
+        {value}
+      </p>
+      <p className={cn("t-eyebrow", compact ? "mt-3" : "mt-4")}>{label}</p>
     </div>
   );
 }
 
-/** Cabecera de página interior: ruta de navegación y título, sobre blanco. */
-export function PageHero({
-  crumbs,
-  title,
-}: {
-  crumbs: { label: string; to?: string }[];
-  title: ReactNode;
-}) {
+/** Cabecera de página interior: título sobre blanco. */
+export function PageHero({ title }: { title: ReactNode }) {
   return (
-    <section className="bg-blanco">
-      <Breadcrumbs items={crumbs} />
-      <div className="wrap pt-8 pb-12 md:pt-14 md:pb-16">
+    <section className="page-hero bg-blanco">
+      <div className="wrap pt-12 pb-8 md:pt-20 md:pb-10">
         <h1 className="t-h1 max-w-4xl">{title}</h1>
       </div>
     </section>
-  );
-}
-
-export function Breadcrumbs({ items }: { items: { label: string; to?: string }[] }) {
-  return (
-    <nav aria-label="Ruta de navegación" className="wrap pt-8">
-      <ol className="t-eyebrow flex flex-wrap gap-2">
-        <li>
-          <Link to="/" className="link-text">
-            Inicio
-          </Link>
-        </li>
-        {items.map((it) => (
-          <li key={it.label} className="flex gap-2">
-            <span aria-hidden>/</span>
-            {it.to ? (
-              <a href={it.to} className="link-text">
-                {it.label}
-              </a>
-            ) : (
-              <span aria-current="page">{it.label}</span>
-            )}
-          </li>
-        ))}
-      </ol>
-    </nav>
   );
 }

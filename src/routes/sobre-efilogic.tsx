@@ -1,11 +1,28 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ENTITY, PILLARS, STATS } from "@/content/site";
-import { EditorialImage, PageHero, PrimaryCTA, Stat } from "@/components/site/primitives";
+import { ENTITY, PROCESS, PROCESS_INTRO } from "@/content/site";
+import {
+  EditorialImage,
+  PageHero,
+  PrimaryCTA,
+  Reveal,
+  SectionTag,
+} from "@/components/site/primitives";
 import { SLOTS } from "@/content/images";
 import { seo } from "@/lib/seo";
 
 const LEAD =
   "Llevamos más de 25 años sentados en la mesa de cada proyecto, no detrás de un catálogo.";
+
+// Fases de Cómo trabajamos. Tamaños variados a propósito, para que la galería
+// no se vea como una cuadrícula repetitiva: 7+5 llenan la primera fila, 4+8 la
+// segunda, 6 la última.
+const PROCESS_LAYOUT = [
+  { span: "md:col-span-7", ratio: "16/10" },
+  { span: "md:col-span-5", ratio: "3/4" },
+  { span: "md:col-span-4", ratio: "1/1" },
+  { span: "md:col-span-8", ratio: "16/9" },
+  { span: "md:col-span-6", ratio: "4/3" },
+];
 
 export const Route = createFileRoute("/sobre-efilogic")({
   head: () =>
@@ -21,7 +38,7 @@ export const Route = createFileRoute("/sobre-efilogic")({
 function Page() {
   return (
     <>
-      <PageHero crumbs={[{ label: "Sobre Efilogic" }]} title="Partner, no proveedor." />
+      <PageHero title="Partner, no proveedor." />
       <section className="bg-blanco section-y">
         <div className="wrap grid items-center gap-16 md:grid-cols-12">
           <div className="md:col-span-5">
@@ -53,21 +70,52 @@ function Page() {
           </div>
         </div>
       </section>
-      <section className="bg-crema section-y">
-        <div className="wrap grid gap-10 sm:grid-cols-3">
-          {STATS.map((s) => (
-            <Stat key={s.label} {...s} />
-          ))}
+      <section
+        id="como-trabajamos"
+        className="scroll-mt-24 bg-blanco section-y"
+        aria-labelledby="como-trabajamos-titulo"
+      >
+        <div className="wrap">
+          <SectionTag>Cómo trabajamos</SectionTag>
+          <h2 id="como-trabajamos-titulo" className="t-h2 mt-6 max-w-2xl">
+            {PROCESS_INTRO.title}
+          </h2>
+          <p className="mt-6 max-w-xl">{PROCESS_INTRO.lead}</p>
         </div>
-      </section>
-      <section className="bg-blanco section-y">
-        <div className="wrap grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {PILLARS.map((p) => (
-            <div key={p.title} className="border-t border-grafito pt-6">
-              <h2 className="t-h3">{p.title}</h2>
-              <p className="mt-3 text-[16px]">{p.text}</p>
-            </div>
+        <ol className="wrap mt-14 grid gap-x-6 gap-y-14 md:grid-cols-12">
+          {PROCESS.map((p, i) => (
+            <li key={p.title} className={PROCESS_LAYOUT[i]!.span}>
+              <Reveal>
+                <div id={p.anchor} className="scroll-mt-24">
+                  <EditorialImage
+                    alt={`Fase de ${p.title.toLowerCase()} en un proyecto FF&E hotelero`}
+                    ratio={PROCESS_LAYOUT[i]!.ratio}
+                    slot={SLOTS.comoTrabajamos(p.anchor)}
+                  />
+                  <div className="mt-6 flex gap-5">
+                    <span
+                      aria-hidden
+                      className="flex h-14 w-14 shrink-0 items-center justify-center bg-grafito text-[22px] font-bold text-ambar"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3 className="t-h3">
+                        <span className="sr-only">Fase {i + 1}: </span>
+                        {p.title}
+                      </h3>
+                      <p className="mt-2 text-[15px] leading-relaxed">{p.text}</p>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            </li>
           ))}
+        </ol>
+      </section>
+      <section className="bg-blanco">
+        <div className="wrap flex justify-center pb-14 md:pb-20">
+          <PrimaryCTA />
         </div>
       </section>
     </>

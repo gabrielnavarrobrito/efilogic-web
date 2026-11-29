@@ -6,7 +6,7 @@ export function LegalPage({ slug }: { slug: keyof typeof LEGAL_PAGES }) {
   const page = LEGAL_PAGES[slug];
   return (
     <>
-      <PageHero crumbs={[{ label: page.title }]} title={page.title} />
+      <PageHero title={page.title} />
       <section className="bg-blanco pb-20 md:pb-28">
         <div className="wrap">
           <div className="max-w-3xl space-y-12">

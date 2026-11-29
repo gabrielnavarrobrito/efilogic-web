@@ -6,10 +6,7 @@ import { PROJECTS, RESOURCES, SITE_URL } from "@/content/site";
 const STATIC = [
   "/",
   "/servicios-ffe",
-  "/como-trabajamos",
   "/proyectos",
-  "/para-disenadores",
-  "/para-compras-y-pm",
   "/sobre-efilogic",
   "/recursos",
   "/contacto",

@@ -13,42 +13,82 @@ export const ENTITY =
 export const CTA_LABEL = "Hablemos de tu proyecto";
 
 export const HOME_INTRO = {
-  title: "Líderes en FF&E contract.",
+  title: "25 años de soluciones contract.",
   paragraphs: [
-    "Durante más de 25 años, Efilogic ha acompañado a profesionales de la hostelería y el diseño para dar forma a espacios únicos.",
-    "Hoy unimos criterio, creatividad y una mirada multidisciplinar. Del mobiliario a la instalación, cada especialidad responde a un mismo estándar.",
+    "Efilogic nace en 2002 con un propósito claro: acompañar a profesionales de la hostelería y el diseño para dar forma a espacios únicos.",
+    "Hoy unimos criterio y creatividad con un método propio: aprovisionamiento global, consolidación y montaje en obra, con trazabilidad total en cada fase.",
   ],
 };
 
-// to: página de destino. anchor: ancla opcional dentro de esa página.
-export const HOME_SOLUTIONS = [
-  { title: "Mobiliario contract", to: "/servicios-ffe", anchor: "fabricacion" },
-  { title: "Logística internacional", to: "/como-trabajamos", anchor: "logistica" },
-  { title: "FF&E y equipamiento integral", to: "/servicios-ffe", anchor: undefined },
-  { title: "Equipamiento hotelero", to: "/proyectos", anchor: undefined },
-] as const;
-
 export const NAV = [
-  { to: "/servicios-ffe", label: "Servicios FF&E" },
-  { to: "/como-trabajamos", label: "Cómo trabajamos" },
+  { to: "/servicios-ffe", label: "Soluciones" },
   { to: "/proyectos", label: "Proyectos" },
-  { to: "/para-disenadores", label: "Diseñadores" },
-  { to: "/para-compras-y-pm", label: "Compras y PM" },
   { to: "/sobre-efilogic", label: "Nosotros" },
+  { to: "/recursos", label: "Recursos" },
 ] as const;
 
-type MenuItem = { label: string; to: string; children?: { label: string; to: string }[] };
+export type MenuLink = { label: string; to: string; hash?: string };
+
+// Soluciones: cada una tiene su bloque en /servicios-ffe (ancla = slug) y su
+// foto en src/assets/images/servicios/<slug>.
+export const SOLUTIONS = [
+  {
+    slug: "mobiliario-y-carpinteria",
+    title: "Mobiliario y carpintería",
+    short:
+      "Cabeceros, armarios, mesas y carpintería a medida, fabricados según los planos del estudio.",
+    points: ["Piezas a medida", "Carpintería", "Prototipos validados"],
+  },
+  {
+    slug: "banos-y-equipamiento",
+    title: "Baños y equipamiento",
+    short:
+      "Lavabos, encimeras, grifería, espejos y accesorios elegidos para el uso diario de un hotel.",
+    points: ["Lavabos y encimeras", "Grifería", "Espejos y accesorios"],
+  },
+  {
+    slug: "iluminacion",
+    title: "Iluminación técnica y decorativa",
+    short:
+      "Lámparas, apliques e iluminación técnica que construyen la atmósfera que pensó el estudio.",
+    points: ["Lámparas decorativas", "Apliques", "Iluminación técnica"],
+  },
+  {
+    slug: "textiles-y-descanso",
+    title: "Textiles y módulos de descanso",
+    short:
+      "Camas, colchones, cortinas, tapicerías y ropa de cama: lo que el huésped toca cada noche.",
+    points: ["Camas y colchones", "Cortinas y estores", "Tapicerías"],
+  },
+  {
+    slug: "solarium-y-exteriores",
+    title: "Solárium y exteriores",
+    short:
+      "Tumbonas, camas balinesas y mobiliario de terraza preparados para el sol, la sal y muchas temporadas.",
+    points: ["Tumbonas", "Camas balinesas", "Terrazas"],
+  },
+  {
+    slug: "restauracion",
+    title: "Restauración y equipamiento",
+    short:
+      "Mobiliario y equipamiento para restaurantes, bares y buffets, del comedor principal a la terraza.",
+    points: ["Restaurantes", "Bares", "Buffets"],
+  },
+];
+
+const SOLUTIONS_MENU: MenuLink[] = SOLUTIONS.map((s) => ({
+  label: s.title,
+  to: "/servicios-ffe",
+  hash: s.slug,
+}));
+
+type MenuItem = { label: string; to: string; children?: MenuLink[] };
 
 export const MENU: MenuItem[] = [
   {
     label: "Soluciones",
     to: "/servicios-ffe",
-    children: [
-      { label: "Servicios FF&E", to: "/servicios-ffe" },
-      { label: "Cómo trabajamos", to: "/como-trabajamos" },
-      { label: "Para diseñadores", to: "/para-disenadores" },
-      { label: "Para compras y PM", to: "/para-compras-y-pm" },
-    ],
+    children: SOLUTIONS_MENU,
   },
   { label: "Proyectos", to: "/proyectos" },
   {
@@ -56,6 +96,7 @@ export const MENU: MenuItem[] = [
     to: "/sobre-efilogic",
     children: [
       { label: "Sobre Efilogic", to: "/sobre-efilogic" },
+      { label: "Cómo trabajamos", to: "/sobre-efilogic", hash: "como-trabajamos" },
       { label: "Recursos", to: "/recursos" },
     ],
   },
@@ -72,6 +113,7 @@ export const SEDE = {
   phone: "928 26 62 01",
   phoneHref: "tel:+34928266201",
   email: "efilogic@efilogic.com",
+  address: ["C. Nicolás Estévanez 53, Local Izquierdo", "35007 Las Palmas de Gran Canaria"],
 };
 
 // Datos legales del titular de la web.
@@ -219,51 +261,15 @@ export const SOCIALS = [
   { key: "linkedin", label: "LinkedIn", href: "#" },
 ] as const;
 
-export const PILLARS = [
-  { title: "Custodia del diseño", text: "Lo que apruebas es lo que llega a la habitación." },
-  { title: "Control total", text: "Un único responsable, sin intermediarios." },
-  { title: "Cronograma blindado", text: "Planificamos desde tu fecha de apertura." },
-  { title: "Trayectoria", text: "+25 años en proyectos contract internacionales." },
-];
-
 export const SERVICES_INTRO = {
   eyebrow: "Gestión integral FF&E",
-  title: "Equipamiento FF&E, llave en mano.",
-  lead: "Aprovisionamiento, fabricación a medida y suministro bajo un único interlocutor.",
-  cierre: "¿Tienes una apertura en marcha? Hablemos de tu partida FF&E.",
+  title: "Nuestras soluciones.",
+  lead: "Mobiliario, baños, iluminación, textiles, exteriores y restauración: todo el equipamiento de tu hotel, bajo un único interlocutor.",
 };
-
-export const SERVICES = [
-  {
-    slug: "equipamiento-integral",
-    title: "Todo bajo un mismo techo",
-    short:
-      "Mobiliario, iluminación, textiles y baños: todo el equipamiento de tu hotel, de un solo proveedor.",
-    long: "Desde 2002 conectamos mercados internacionales para abordar reformas y nuevas aperturas hoteleras de forma integral. No actuamos como simples gestores de compras; seleccionamos materiales preparados para el uso intensivo del sector hospitality, validamos prototipos y garantizamos el cumplimiento normativo y técnico en cada partida.",
-    points: ["Mobiliario", "Iluminación", "Textiles", "Baños y accesorios"],
-  },
-  {
-    slug: "fabricacion",
-    title: "Fabricación a medida",
-    short:
-      "Fabricación propia y una red de partners industriales seleccionados en varios continentes.",
-    long: "Combinamos fabricación propia y aprovisionamiento internacional, con una red consolidada de partners industriales en distintos continentes. Validamos prototipos antes de producir en serie, para equilibrar calidad técnica, durabilidad y rentabilidad presupuestaria en cada proyecto.",
-    points: ["Fabricación propia", "Red en varios continentes", "Prototipos validados"],
-  },
-  {
-    slug: "instalacion-mobiliario-hotelero",
-    title: "Instalación en destino",
-    short:
-      "Recepción, montaje y supervisión en obra hasta la entrega definitiva, con la lista de remates cerrada antes de la apertura.",
-    long: "Recibimos el equipamiento en destino, coordinamos el montaje y supervisamos cada etapa directamente en el hotel hasta la entrega definitiva. Trabajamos en guante blanco, con secuenciación por plantas y la lista de remates cerrada antes de la llegada del primer huésped.",
-    points: ["Guante blanco", "Montaje por plantas", "Lista de remates"],
-  },
-];
 
 export const PROCESS_INTRO = {
   title: "De la fábrica a tu última habitación.",
   lead: "Producción, logística y montaje bajo un mismo método, sin intermediarios.",
-  cierre: "Blindamos los plazos de tu próxima apertura.",
 };
 
 export const PROCESS = [
@@ -304,9 +310,8 @@ export type CaseStudy = {
   /** Estado del proyecto, p. ej. "Terminado" o "En curso". */
   status?: string;
   summary: string;
-  reto: string;
-  solucion: string;
-  resultado: string;
+  /** Relato del proyecto en párrafos: de dónde partía, qué se hizo y cómo quedó. */
+  story: string[];
   figures: { value: string; label: string }[];
   /**
    * Texto alternativo de las fotos de galeria/, por nombre de archivo sin
@@ -329,11 +334,10 @@ export const PROJECTS: CaseStudy[] = [
     status: "Terminado",
     summary:
       "Un 5 estrellas frente al Caribe, con la sierra del Escambray al fondo: habitaciones, restaurantes, bares, espacios para eventos y zonas de bienestar con mobiliario e interiorismo de Efilogic.",
-    reto: "Equipar un hotel de 5 estrellas junto al mar para huéspedes muy distintos: familias, viajeros que recorren la isla, bodas, lunas de miel y eventos profesionales. Cada espacio debía sentirse acogedor sin perder elegancia.",
-    solucion:
-      "Mobiliario seleccionado pieza a pieza para las habitaciones y, junto al equipo del hotel, restaurantes y bares diseñados para ser elegantes y funcionales. Los espacios para celebraciones, las piscinas de borde infinito y las áreas de bienestar siguen el mismo criterio.",
-    resultado:
-      "Un hotel en el que la misma intención de diseño recorre cada espacio, de la habitación al restaurante abierto al mar.",
+    story: [
+      "Frente al Caribe, con la sierra del Escambray al fondo, el Meliá Trinidad Península recibe a familias, parejas, bodas y viajeros de negocios. Todos tenían que sentirse en casa en un 5 estrellas que no renuncia a la elegancia.",
+      "El proyecto empezó en las habitaciones, con un mobiliario elegido pieza a pieza, y fue ganando el resto del hotel: restaurantes, bares, espacios de celebración y zonas de bienestar. Por eso la intención que nace en la habitación es la misma que llega al restaurante abierto al mar.",
+    ],
     figures: [
       { value: "5*", label: "frente al mar Caribe" },
       {
@@ -341,6 +345,15 @@ export const PROJECTS: CaseStudy[] = [
         label: "tipos de espacio equipados: habitaciones, restauración, bares, eventos y bienestar",
       },
     ],
+    photoAlts: {
+      "01-restaurante-mediterraneo-con-paredes-de-ondas":
+        "restaurante mediterráneo con paredes en relieve de ondas",
+      "04-restaurante-japones": "restaurante japonés con mesas corridas de madera",
+      "05-lobby-bar-con-celosia": "lobby bar con celosía geométrica y sofás capitoné",
+      "06-comedor-privado-biblioteca": "comedor privado rodeado de librerías",
+      "07-camas-balinesas-en-la-playa": "camas balinesas frente al mar",
+      "08-celosia-de-laton-del-restaurante": "celosía de latón que separa el restaurante",
+    },
   },
   {
     slug: "sercotel-canteras",
@@ -351,35 +364,75 @@ export const PROJECTS: CaseStudy[] = [
     status: "Terminado",
     summary:
       "Renovación integral de 125 habitaciones y suites en primera línea de la playa de Las Canteras, a pocos pasos del Auditorio Alfredo Kraus.",
-    reto: "Dar a un 4 estrellas en primera línea de Las Canteras un lenguaje contemporáneo a la altura de su ubicación: 125 habitaciones y suites y zonas comunes renovadas sin perder la relación con el mar.",
-    solucion:
-      "Un interior que juega con las formas, los relieves y los grises y azules de la piedra y el mármol. Cabeceros curvos de madera con luz integrada, celosías con óculos y mobiliario de rejilla natural en el restaurante abierto al paseo.",
-    resultado:
-      "Un hotel moderno y acogedor, reabierto en 2023, con la mayoría de sus habitaciones mirando directamente al Atlántico.",
+    story: [
+      "Pocos hoteles tienen la playa de Las Canteras al otro lado de la ventana. Renovar sus 125 habitaciones y suites pedía un lenguaje contemporáneo sin romper esa relación con el mar.",
+      "La respuesta salió de la propia costa: grises y azules de piedra y mármol, cabeceros curvos de madera con la luz integrada y celosías que filtran la luz del Atlántico en el restaurante. Desde su reapertura en 2023, la mayoría de las habitaciones miran directamente al océano.",
+    ],
     figures: [
       { value: "125", label: "habitaciones y suites" },
       { value: "4*", label: "en primera línea de playa" },
       { value: "2023", label: "año de renovación" },
     ],
+    photoAlts: {
+      "05-rincon-de-lectura-junto-a-la-ventana": "rincón de lectura junto a la ventana",
+      "06-habitacion-con-panel-de-madera": "habitación con panel de madera en arco",
+      "07-espejo-redondo-y-sofa-cama": "espejo redondo que refleja el sofá cama",
+    },
   },
   {
-    slug: "valetin-somni",
-    name: "Valetin Somni",
-    location: "República Dominicana",
-    year: "2023",
-    type: "Resort todo incluido",
+    slug: "valentin-somni",
+    name: "Valentin Somni",
+    location: "Paguera, Mallorca",
+    type: "Hotel 4* solo adultos",
     summary:
-      "Equipamiento completo para 380 habitaciones, restauración y spa con fabricación en Europa y Asia.",
-    reto: "Coordinar fabricación en Europa y Asia para 380 habitaciones, restauración y spa, con requisitos aduaneros exigentes en destino.",
-    solucion:
-      "Consolidación en dos orígenes, documentación aduanera preparada desde la compra y equipo de instalación propio en obra durante seis semanas.",
-    resultado:
-      "Apertura con todas las zonas equipadas y trazabilidad completa entregada a la propiedad para su mantenimiento.",
-    figures: [
-      { value: "380", label: "habitaciones" },
-      { value: "2", label: "orígenes consolidados" },
-      { value: "6", label: "semanas en obra" },
+      "Un 4 estrellas solo para adultos en Paguera, al suroeste de Mallorca, pensado para bajar el ritmo entre pinos, jardín y piscina.",
+    story: [
+      "En Paguera, entre pinos y jardín, el Valentin Somni está pensado para que quien llega baje el ritmo. Al ser solo para adultos, cada espacio tenía que sostener esa calma.",
+      "Una paleta de arena y lino, materiales naturales y piezas de líneas sencillas recorren el interior y salen a la piscina sin cambiar de tono. De la suite a la tumbona, el hotel transmite la misma serenidad.",
     ],
+    figures: [
+      { value: "4*", label: "solo adultos, en el suroeste de Mallorca" },
+      { value: "+16", label: "años: un hotel pensado para el descanso" },
+    ],
+    photoAlts: {
+      "01-piscina-en-la-azotea": "piscina de la azotea con tarima de madera y camas de sol",
+      "02-camas-balinesas-con-vistas-a-la-sierra": "camas balinesas con vistas a la sierra",
+      "03-tumbonas-bajo-las-buganvillas": "tumbonas junto a la piscina, bajo las buganvillas",
+      "04-piscina-y-fachada-con-arcos": "piscina frente a la fachada blanca con arcos",
+      "05-lobby-con-sofa-curvo": "lobby con sofá curvo y estanterías de metal",
+      "06-lobby-con-patio-de-olivo": "lobby con butacas alrededor de un patio con olivo",
+      "07-espejo-redondo-y-celosia": "espejo redondo sobre panel de listones de madera",
+      "08-butacas-frente-a-recepcion": "butacas frente al mostrador de recepción",
+      "09-columnas-con-apliques-lineales": "columnas con apliques lineales y butacas tapizadas",
+      "10-restaurante-con-botellero-de-pared":
+        "restaurante con botellero de pared de suelo a techo",
+    },
+  },
+  {
+    slug: "valentin-grand-park",
+    name: "Valentin Grand Park",
+    location: "Paguera, Mallorca",
+    type: "Complejo vacacional familiar",
+    summary:
+      "Un complejo para familias en Paguera, rodeado de jardines y a pocos minutos a pie de las playas y el bulevar.",
+    story: [
+      "En el Valentin Grand Park las vacaciones se viven en familia y al aire libre. Un complejo así se usa a fondo cada día, y cada pieza tenía que resistirlo sin perder calidez.",
+      "Elegimos mobiliario resistente y fácil de mantener, con fibras naturales y tonos claros, y resolvimos dentro y fuera con el mismo criterio. Así, la habitación, el jardín y la piscina forman un mismo paisaje.",
+    ],
+    figures: [
+      { value: "Familias", label: "un complejo pensado para todas las edades" },
+      { value: "Paguera", label: "a pocos minutos a pie de la playa y el bulevar" },
+    ],
+    photoAlts: {
+      "01-lavabo-con-azulejo-tropical":
+        "lavabo abierto a la habitación, con azulejo de hojas tropicales",
+      "02-lavabo-y-armario-abierto": "lavabo de cerámica y armario abierto de madera y metal",
+      "03-terraza-con-vistas-a-la-piscina": "terraza de la habitación con vistas a la piscina",
+      "04-habitacion-con-salida-a-la-terraza": "habitación con salida a la terraza",
+      "05-terraza-entre-palmeras": "terraza con listones de madera entre palmeras",
+      "06-ducha-junto-al-dormitorio": "ducha con grifería de cobre junto al dormitorio",
+      "07-lamparas-sobre-techo-de-listones": "lámparas colgantes bajo un techo de listones",
+    },
   },
   {
     slug: "arguineguin-park",
@@ -389,11 +442,10 @@ export const PROJECTS: CaseStudy[] = [
     status: "Terminado",
     summary:
       "263 viviendas vacacionales en 14 edificios, a diez minutos a pie de la playa de Arguineguín, equipadas por completo: del colchón a la luminaria y del salón a la terraza.",
-    reto: "Amueblar de una sola vez 263 viviendas de dos y tres dormitorios, todas exteriores con terraza y cocina, repartidas en 14 edificios alrededor de jardines y piscinas. Un volumen de complejo turístico con el detalle de una casa, en un plazo muy ajustado.",
-    solucion:
-      "Junto a la propiedad y la decoradora del proyecto, combinamos piezas de catálogo con mobiliario diseñado y fabricado en exclusiva para las viviendas. Un único flujo reunió a más de 10 proveedores de 3 países: mobiliario interior y exterior, luminarias, sofás, alfombras, colchones, somieres, textil y ropa de cama.",
-    resultado:
-      "Más de 12.000 artículos ubicados e instalados con precisión, vivienda a vivienda, y un complejo listo para recibir a sus primeros huéspedes.",
+    story: [
+      "263 viviendas vacacionales en 14 edificios, todas con terraza y cocina, y un plazo muy ajustado. El reto era amueblarlas de una vez y que cada una se sintiera una casa.",
+      "Junto a la propiedad y la decoradora, combinamos catálogo con mobiliario fabricado en exclusiva, y más de 10 proveedores de 3 países trabajaron en un único flujo. Más de 12.000 artículos quedaron instalados vivienda a vivienda, a tiempo para los primeros huéspedes.",
+    ],
     figures: [
       { value: "263", label: "viviendas en 14 edificios" },
       { value: "+12.000", label: "artículos suministrados e instalados" },
@@ -405,6 +457,75 @@ export const PROJECTS: CaseStudy[] = [
       "04-pasillo-con-azulejo-hidraulico": "pasillo con azulejo hidráulico",
     },
   },
+];
+
+// Proyectos apartados hasta tener fotos reales: no se publican (ni ficha, ni
+// menú, ni listado, ni sitemap). Para reactivar uno, añade sus fotos en
+// src/assets/images/proyectos/<slug>/ y mueve su ficha a PROJECTS.
+// HD Sensarena tiene además datos por confirmar (habitaciones, semanas, sustituciones).
+export const PROJECTS_PENDIENTES: CaseStudy[] = [
+  {
+    slug: "melia-habana",
+    name: "Meliá Habana",
+    location: "La Habana, Cuba",
+    type: "Hotel 5*",
+    summary:
+      "Un 5 estrellas de Meliá en Miramar, el barrio empresarial de La Habana: 397 habitaciones pensadas para el viaje de negocios, los congresos y el lujo corporativo.",
+    story: [
+      "En Miramar, el barrio de negocios de La Habana, el Meliá Habana recibe en sus 397 habitaciones a directivos, congresistas y viajeros que esperan el mismo nivel en la reunión de la mañana que en la cena.",
+      "Restaurantes, piscina, centro de negocios y salas de eventos: cada espacio tiene su uso, pero todos transmiten la misma solvencia.",
+    ],
+    figures: [
+      { value: "5*", label: "en Miramar, La Habana" },
+      { value: "397", label: "habitaciones" },
+      { value: "MICE", label: "congresos, eventos y lujo corporativo" },
+    ],
+  },
+  {
+    slug: "hotel-turquesa",
+    name: "Hotel Turquesa",
+    location: "Varadero, Cuba",
+    type: "Hotel 4* todo incluido",
+    summary:
+      "Un 4 estrellas todo incluido en primera línea de la playa de Varadero, en la península de Hicacos.",
+    story: [
+      "En la península de Hicacos, con acceso directo a la playa de Varadero, el Hotel Turquesa recibe a viajeros europeos y canadienses que vienen a por sol y mar.",
+      "Un todo incluido en primera línea pide un equipamiento que resista la sal, el sol y el uso continuo, del restaurante a la tumbona.",
+    ],
+    figures: [
+      { value: "4*", label: "todo incluido, en primera línea de playa" },
+      { value: "Varadero", label: "península de Hicacos, Cuba" },
+    ],
+  },
+  {
+    slug: "sercotel-puerto-de-la-luz",
+    name: "Sercotel Puerto de la Luz",
+    location: "Las Palmas de Gran Canaria",
+    type: "Hotel urbano",
+    summary:
+      "Un hotel urbano en La Isleta, a pocos pasos del Puerto de La Luz, para pasajeros de crucero, tripulaciones y viajeros de negocios.",
+    story: [
+      "Junto al Puerto de La Luz y de Las Nieves, el Sercotel Puerto de la Luz vive al ritmo de los barcos: pasajeros de crucero, tripulaciones y profesionales del entorno portuario.",
+      "Sus habitaciones tienen que ser funcionales y aguantar una rotación alta, con un equipamiento pensado para estancias cortas que se suceden sin pausa.",
+    ],
+    figures: [
+      { value: "Urbano", label: "cruceros, tripulaciones y viaje de negocios" },
+      { value: "La Isleta", label: "junto al Puerto de La Luz y de Las Nieves" },
+    ],
+  },
+  {
+    slug: "hd-lobos-natura",
+    name: "HD Lobos Natura",
+    location: "Corralejo, Fuerteventura",
+    type: "Resort 4*",
+    summary:
+      "Un resort vacacional de 4 estrellas en Corralejo, al norte de Fuerteventura, entre las dunas y el mar, con la isla de Lobos en el horizonte.",
+    story: [
+      "En el norte de Fuerteventura, con la isla de Lobos en el horizonte, la luz, el viento y la arena lo ponen todo a prueba. Equipar el HD Lobos Natura significaba diseñar para ese paisaje.",
+      "Cada pieza y cada acabado se eligieron pensando en el clima de costa, con una paleta tomada de la arena y el volcán. El resultado es un resort luminoso, sereno y preparado para muchas temporadas.",
+    ],
+    figures: [{ value: "4*", label: "resort vacacional en Corralejo, Fuerteventura" }],
+  },
   {
     slug: "hd-sensarena",
     name: "HD Sensarena",
@@ -413,40 +534,99 @@ export const PROJECTS: CaseStudy[] = [
     type: "Resort 5*",
     summary:
       "Renovación integral de 214 habitaciones y zonas comunes con piezas bespoke de cuatro países.",
-    reto: "Renovar 214 habitaciones en una ventana de cierre de 11 semanas, con piezas de autor de cuatro fabricantes en tres continentes.",
-    solucion:
-      "Plan inverso desde la fecha de reapertura, habitación modelo aprobada en la semana 3 y consolidación única por planta con inventario habitación a habitación.",
-    resultado:
-      "Reapertura en la fecha prevista, sin sustituciones de diseño y con la lista de remates cerrada antes de la llegada del primer huésped.",
+    story: [
+      "Renovar 214 habitaciones en once semanas de cierre, con piezas de autor de cuatro fabricantes en tres continentes, deja poco margen.",
+      "El plan se construyó desde la fecha de reapertura, con una consolidación por planta y el inventario controlado habitación a habitación. El hotel reabrió en fecha, sin una sola sustitución de diseño.",
+    ],
     figures: [
       { value: "214", label: "habitaciones" },
       { value: "11", label: "semanas" },
       { value: "0", label: "sustituciones de diseño" },
     ],
   },
-];
-
-export const AUDIENCES = [
   {
-    eyebrow: "Arquitectura e interiorismo",
-    title: "Tu diseño, intacto.",
-    text: "Protegemos la intención de cada pieza, de la especificación al último remate. Sin sustituciones que no hayas aprobado.",
-    to: "/para-disenadores" as const,
-    link: "Para diseñadores",
+    slug: "beatriz-costa-teguise",
+    name: "Beatriz Costa Teguise & Spa",
+    location: "Costa Teguise, Lanzarote",
+    type: "Hotel 4* con spa",
+    summary:
+      "Un 4 estrellas con spa de Beatriz Hotels en Costa Teguise, uno de los enclaves turísticos más consolidados de Lanzarote.",
+    story: [
+      "En Costa Teguise, el Beatriz Costa Teguise & Spa recibe a familias, parejas y grupos que llegan para reuniones y eventos.",
+      "Perfiles tan distintos piden espacios que cambien de ritmo sin perder coherencia: de la piscina familiar al silencio del spa.",
+    ],
+    figures: [
+      { value: "4*", label: "con spa, en Costa Teguise" },
+      { value: "Spa", label: "vacaciones premium, reuniones y eventos" },
+    ],
   },
   {
-    eyebrow: "Compras",
-    title: "Cero desvíos. Un único responsable.",
-    text: "Un contrato, un interlocutor y un presupuesto controlado de principio a fin, con trazabilidad documental completa.",
-    to: "/para-compras-y-pm" as const,
-    link: "Para compras",
+    slug: "hl-rondo",
+    name: "HL Rondo",
+    location: "Playa del Inglés, Gran Canaria",
+    type: "Hotel 3*",
+    summary:
+      "Un 3 estrellas de HL Hotels en pleno Playa del Inglés, el corazón turístico del sur de Gran Canaria.",
+    story: [
+      "En pleno Playa del Inglés, el HL Rondo es la base del viajero europeo que busca sol y comodidad en el sur de Gran Canaria.",
+      "Con tanta rotación, el equipamiento tiene que aguantar temporada tras temporada y seguir viéndose cuidado.",
+    ],
+    figures: [{ value: "3*", label: "en el corazón turístico del sur de Gran Canaria" }],
   },
   {
-    eyebrow: "PM y expansión",
-    title: "Apertura garantizada por diseño.",
-    text: "Planificamos desde tu fecha de apertura hacia atrás. Cada hito del cronograma tiene dueño y seguimiento.",
-    to: "/para-compras-y-pm" as const,
-    link: "Para PM y expansión",
+    slug: "hd-parque-cristobal",
+    name: "HD Parque Cristóbal Gran Canaria",
+    location: "Playa del Inglés, Gran Canaria",
+    type: "Hotel 4*",
+    summary:
+      "Un 4 estrellas de HD Hotels en Playa del Inglés pensado para familias, con amplias zonas comunes, piscinas y animación.",
+    story: [
+      "El HD Parque Cristóbal es un hotel familiar: amplias zonas comunes, piscinas y un ambiente para que niños y adultos disfruten a la vez.",
+      "Aquí el mobiliario se usa de la mañana a la noche, y tiene que resistir ese ritmo sin perder la calidez que hace que una familia quiera repetir.",
+    ],
+    figures: [
+      { value: "4*", label: "en Playa del Inglés" },
+      { value: "Familias", label: "zonas comunes, piscinas y animación" },
+    ],
+  },
+  {
+    slug: "don-gregory-by-dunas",
+    name: "Don Gregory by Dunas",
+    location: "San Agustín, Gran Canaria",
+    type: "Hotel 4* solo adultos",
+    summary:
+      "Un 4 estrellas solo para adultos de Dunas Hotels & Resorts en San Agustín, uno de los más valorados del grupo.",
+    story: [
+      "En San Agustín, el Don Gregory by Dunas es un hotel solo para adultos que se apoya en la calma y en el detalle.",
+      "El diseño se percibe en lo pequeño: un tejido, una luz, la forma de una butaca junto a la piscina.",
+    ],
+    figures: [{ value: "4*", label: "solo adultos, en San Agustín" }],
+  },
+  {
+    slug: "suites-villas-by-dunas",
+    name: "Suites & Villas by Dunas",
+    location: "Maspalomas, Gran Canaria",
+    type: "Suites y villas",
+    summary:
+      "Suites y villas de Dunas en Sonnenland, Maspalomas: un producto distinto dentro del grupo, con más privacidad y más espacio por unidad.",
+    story: [
+      "En Sonnenland, Maspalomas, Suites & Villas by Dunas ofrece más privacidad y más espacio que una habitación de hotel.",
+      "Equipar cada villa se parece más a amueblar una casa: salón, dormitorio y exterior resueltos como un conjunto.",
+    ],
+    figures: [{ value: "Villas", label: "más privacidad y más espacio por unidad" }],
+  },
+  {
+    slug: "mirador-maspalomas-by-dunas",
+    name: "Mirador Maspalomas by Dunas",
+    location: "Maspalomas, Gran Canaria",
+    type: "Hotel 4*",
+    summary:
+      "Un 4 estrellas de Dunas Hotels con vistas a las dunas de Maspalomas, un clásico vacacional del sur de Gran Canaria.",
+    story: [
+      "Con las dunas de Maspalomas a la vista, el Mirador Maspalomas by Dunas es un clásico del sur de Gran Canaria.",
+      "Su valor está en el paisaje, y el interior lo acompaña con espacios luminosos pensados para el clima de costa.",
+    ],
+    figures: [{ value: "4*", label: "con vistas a las dunas de Maspalomas" }],
   },
 ];
 
@@ -517,12 +697,6 @@ export const FAQ = [
     q: "¿Con cuánta antelación conviene empezar?",
     a: "Para una apertura con piezas bespoke, entre 9 y 12 meses antes de la fecha prevista. Si el plazo es menor, lo analizamos contigo y definimos un plan realista desde el primer briefing.",
   },
-];
-
-export const STATS = [
-  { value: "+25", label: "años de operativa internacional" },
-  { value: "1", label: "único responsable" },
-  { value: "0", label: "intermediarios" },
 ];
 
 // Cadenas y grupos hoteleros con los que Efilogic ha trabajado.

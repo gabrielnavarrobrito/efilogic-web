@@ -14,20 +14,22 @@ proyecto · sustituir") — así se ve de un vistazo qué falta por subir.
    archivo de código: la foto aparece sola en su sitio, recortada
    automáticamente a la proporción de ese hueco.
 
-Ejemplo: para la foto de portada del proyecto "HD Sensarena",
-guarda el archivo en `src/assets/images/proyectos/hd-sensarena/hero.jpg`.
+Ejemplo: para la foto de portada del proyecto "Meliá Habana",
+guarda el archivo en `src/assets/images/proyectos/melia-habana/hero.jpg`.
 
 ## Huecos disponibles
 
-- `servicios/<slug-del-servicio>` — foto de cada bloque en **Gestión integral
-  FF&E**. Slugs actuales: `equipamiento-integral`, `fabricacion`,
-  `instalacion-mobiliario-hotelero`.
-- `como-trabajamos/<ancla>` — foto de cada fase en **Cómo trabajamos**.
-  Anclas actuales: `estudio-previo`, `prototipado`, `control-calidad`,
-  `logistica`, `instalacion`.
-- `para-disenadores/detalle` — foto única de la página **Para diseñadores**.
-- `para-compras-y-pm/lobby` — foto única de la página **Para compras y PM**.
+- `servicios/<slug-de-la-solución>` — foto de cada solución, en la portada y en
+  **Soluciones**. Slugs actuales: `mobiliario-y-carpinteria`,
+  `banos-y-equipamiento`, `iluminacion`, `textiles-y-descanso`,
+  `solarium-y-exteriores`, `restauracion`.
+- `como-trabajamos/<ancla>` — foto de cada fase de **Cómo trabajamos**, dentro
+  de la página **Sobre Efilogic**. Anclas actuales: `estudio-previo`,
+  `prototipado`, `control-calidad`, `logistica`, `instalacion`.
 - `sobre-efilogic/restaurante` — foto única de la página **Sobre Efilogic**.
+- `contacto/` — las dos fotos de la página **Contacto** (`camas-balinesas`,
+  junto al formulario, y `comedor-biblioteca`, junto a los datos). Se importan
+  directamente en `src/routes/contacto.tsx`.
 - `proyectos/<slug-del-proyecto>/hero` — foto principal del proyecto (se usa
   tanto en el listado de **Proyectos** como en la ficha del proyecto).
 - `proyectos/<slug-del-proyecto>/habitacion` — foto de habitación, en la
@@ -39,8 +41,10 @@ guarda el archivo en `src/assets/images/proyectos/hd-sensarena/hero.jpg`.
   fotos extra que quieras. Se muestran al final de la galería, ordenadas por
   nombre (usa `01-`, `02-`…). El nombre sin número se usa como texto
   alternativo, así que descríbelo: `01-terraza-vistas-mar.webp`.
-  Slugs de proyecto actuales: `hd-sensarena`, `sercotel-canteras`,
-  `valetin-somni`, `melia-trinidad-peninsula`.
+  Proyectos publicados: `melia-trinidad-peninsula`, `sercotel-canteras`,
+  `valentin-somni`, `valentin-grand-park`, `arguineguin-park`. Los demás
+  esperan fotos en `PROJECTS_PENDIENTES` (`src/content/site.ts`): para
+  reactivar uno, sube aquí sus fotos y mueve su ficha a `PROJECTS`.
 - `recursos/<slug-del-recurso>/portada` — foto de portada de cada recurso
   (se usa tanto en la tarjeta del listado como en el artículo).
   Slugs actuales: `guia-ffe-hotelero`, `calendario-ffe-aperturas`,

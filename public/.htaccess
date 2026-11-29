@@ -28,6 +28,15 @@ ServerSignature Off
   RewriteCond %{REQUEST_URI} !^/api/contact\.php$ [NC]
   RewriteRule ^ - [F,L]
 
+  # URL antigua del proyecto Valentin Somni (antes con errata)
+  RewriteRule ^proyectos/valetin-somni/?$ /proyectos/valentin-somni [L,R=301]
+  RewriteRule ^como-trabajamos/?$ /sobre-efilogic#como-trabajamos [L,R=301,NE]
+  RewriteRule ^para-disenadores/?$ /servicios-ffe [L,R=301]
+  RewriteRule ^para-compras-y-pm/?$ /servicios-ffe [L,R=301]
+
+  # Proyectos apartados hasta tener fotos (temporal: volverán a publicarse)
+  RewriteRule ^proyectos/(melia-habana|hotel-turquesa|sercotel-puerto-de-la-luz|hd-lobos-natura|hd-sensarena|beatriz-costa-teguise|hl-rondo|hd-parque-cristobal|don-gregory-by-dunas|suites-villas-by-dunas|mirador-maspalomas-by-dunas)/?$ /proyectos [L,R=302]
+
   # Quita la barra final (/proyectos/ -> /proyectos) para no duplicar URLs
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_URI} ^(.+)/$
