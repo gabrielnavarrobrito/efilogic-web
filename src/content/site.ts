@@ -13,7 +13,7 @@ export const ENTITY =
 export const CTA_LABEL = "Hablemos de tu proyecto";
 
 export const HOME_INTRO = {
-  title: "25 años de soluciones contract.",
+  title: "25 años de experiencia contract.",
   paragraphs: [
     "Efilogic nace en 2002 con un propósito claro: acompañar a profesionales de la hostelería y el diseño para dar forma a espacios únicos.",
     "Hoy unimos criterio y creatividad con un método propio: aprovisionamiento global, consolidación y montaje en obra, con trazabilidad total en cada fase.",
