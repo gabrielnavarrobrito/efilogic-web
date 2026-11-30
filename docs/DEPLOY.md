@@ -31,7 +31,18 @@ En el panel de Dinahosting:
 4. Edita `efilogic-config.php` y pon la clave de Resend, el email que recibe
    las solicitudes y una cadena aleatoria en `RATE_LIMIT_SALT`.
 
-## 3. Generar y subir la web (cada vez que haya cambios)
+## 3. Publicar cambios: automático con GitHub Actions
+
+Cada push a `main` ejecuta `.github/workflows/deploy.yml`: lint, tests, build
+y subida por FTP de `dist/client/` (incluido `.htaccess`) a `/www/` del
+hosting. Tarda uno o dos minutos y no borra nada del servidor.
+
+Necesita tres secrets en GitHub (Settings → Secrets and variables → Actions):
+`FTP_HOST`, `FTP_USER` y `FTP_PASSWORD`. El usuario FTP debe ser el de la
+cuenta cuya carpeta `www` publica efilogic.com; la cuenta `efilogic-market`
+tiene otra `www` que el dominio no sirve.
+
+## 3b. Subida manual (si el despliegue automático no está disponible)
 
 ```sh
 ./deploy/package.sh
@@ -41,8 +52,8 @@ Esto instala dependencias, pasa lint y tests, compila y crea
 `efilogic-web-AAAAMMDD-HHMM.zip`.
 
 1. Haz copia del contenido actual de `public_html` (por si hay que volver atrás).
-2. Vacía `public_html` (excepto `.well-known/` si existe) y descomprime el
-   `.zip` dentro. Comprueba que `.htaccess` se ha subido (es un archivo oculto).
+2. Vacía la carpeta pública (`www/` en Dinahosting; excepto `.well-known/` si
+   existe) y descomprime el `.zip` dentro. Comprueba que `.htaccess` se ha subido (es un archivo oculto).
 
 ## 4. Comprobar tras publicar
 
