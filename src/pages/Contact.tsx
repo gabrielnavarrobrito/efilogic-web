@@ -24,20 +24,21 @@ export function ContactPage() {
   return (
     <>
       <PageHero title={UI.contactTag} />
-      {/* Como en la portada: datos a la izquierda y formulario a la derecha.
-          La foto va bajo los datos. El envoltorio evita que la regla
-          .page-hero + * afecte a esta fila. */}
+      {/* Formulario a la izquierda y, a la derecha, los datos en pequeño con la
+          foto debajo, estirada hasta donde acaba el formulario. En móvil, datos
+          primero y sin foto. El envoltorio evita que la regla .page-hero + *
+          afecte a esta fila. */}
       <div className="pb-14 md:pb-20">
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Datos arriba y la foto debajo, estirada hasta donde acaba el formulario. */}
-          <div className="flex flex-col gap-8 lg:col-span-5">
-            <address className="flex flex-col gap-6 text-[18px] leading-relaxed not-italic">
+          <div className="flex flex-col gap-6 lg:order-2 lg:col-span-5">
+            <address className="flex flex-col gap-3 text-[15px] font-medium leading-relaxed not-italic">
               <p>
                 {SEDE.address[0]}
                 <br />
                 {SEDE.address[1]}, {UI.country}
               </p>
               <p>
+                {UI.phonePrefix}{" "}
                 <a href={SEDE.phoneHref} className="link-text">
                   {SEDE.phone}
                 </a>
@@ -47,7 +48,7 @@ export function ContactPage() {
                 </a>
               </p>
             </address>
-            <div className="relative aspect-[3/4] w-2/3 max-w-[340px] lg:aspect-auto lg:min-h-[220px] lg:w-[60%] lg:flex-1">
+            <div className="relative hidden min-h-[280px] flex-1 lg:block">
               <img
                 src={contactImage}
                 alt={UI.contactImageAlt}
@@ -57,7 +58,7 @@ export function ContactPage() {
               />
             </div>
           </div>
-          <div className="lg:col-span-7">
+          <div className="lg:order-1 lg:col-span-7">
             <ContactForm />
           </div>
         </div>
