@@ -36,7 +36,7 @@ export function Home() {
             {TAGLINE}
           </h1>
           <p
-            className="hero-rise mt-6 max-w-[520px] text-[15px] font-medium leading-snug md:mt-8 lg:text-[17px]"
+            className="hero-rise mt-6 max-w-[520px] text-[15px] font-medium leading-snug md:mt-8 md:max-w-none md:whitespace-pre-line lg:text-[17px]"
             style={{ animationDelay: "350ms" }}
           >
             {HERO_SUBTITLE}

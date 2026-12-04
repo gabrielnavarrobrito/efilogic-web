@@ -8,9 +8,11 @@ export const SITE_URL = (import.meta.env["VITE_SITE_URL"] ?? "https://www.efilog
 );
 
 // Posicionamiento: título del hero, título de la portada en Google y lema del pie.
-export const TAGLINE = "Partners estratégicos en equipamiento Contract y Hospitality";
+export const TAGLINE = "Partners en equipamiento Contract y Hospitality";
 
-export const HERO_SUBTITLE = "Creamos a medida y hacemos realidad la visión de tu proyecto.";
+// El salto de línea separa las dos líneas del hero en pantallas medianas y grandes.
+export const HERO_SUBTITLE =
+  "Creamos a medida y hacemos realidad sin límites,\nla visión y ejecución de tu proyecto.";
 
 export const ENTITY =
   "Efilogic es partner estratégico de FF&E y equipamiento contract para proyectos hoteleros, con sede en Las Palmas de Gran Canaria y más de 25 años de experiencia internacional.";
@@ -20,7 +22,7 @@ export const CTA_LABEL = "Hablemos de tu proyecto";
 export const HOME_INTRO = {
   title: "Más de 25 años de experiencia",
   paragraphs: [
-    "En Efilogic hacemos posible que lo que está en los planos ocurra en realidad, ajustándonos a tu visión, tus tiempos y cada pieza de mobiliario. Desde acompañarte en la selección hasta encargarnos de todo, tanto en la especificación como en el montaje.",
+    "En Efilogic hacemos posible que la idea de tu proyecto se haga realidad, ajustándonos a tu visión, tus tiempos y tu imaginación. Desde acompañarte en la selección hasta encargarnos de todo, tanto en la especificación como en el montaje.",
   ],
 };
 
@@ -755,7 +757,7 @@ export const ABOUT = {
 export const PAGE_META = {
   home: {
     title: `Efilogic · ${TAGLINE}`,
-    description: `${TAGLINE}. ${HERO_SUBTITLE} ${ENTITY}`,
+    description: `${TAGLINE}. ${HERO_SUBTITLE.replace("\n", " ")} ${ENTITY}`,
   },
   solutions: {
     title: "Soluciones · FF&E y equipamiento hotelero a medida | Efilogic",

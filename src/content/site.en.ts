@@ -8,9 +8,10 @@
 import type { CaseStudy, LegalSection, MenuLink, Resource } from "./site";
 import { LEGAL_ENTITY, SEDE as SEDE_ES } from "./site";
 
-export const TAGLINE = "Strategic partners in Contract and Hospitality FF&E";
+export const TAGLINE = "Partners in Contract and Hospitality FF&E";
 
-export const HERO_SUBTITLE = "Made to measure, so the vision for your project becomes reality.";
+export const HERO_SUBTITLE =
+  "Made to measure and brought to life without limits:\nthe vision and execution of your project.";
 
 export const ENTITY =
   "Efilogic is a strategic FF&E and contract partner for hotel projects, based in Las Palmas de Gran Canaria, with more than 25 years of international experience.";
@@ -20,7 +21,7 @@ export const CTA_LABEL = "Let's talk about your project";
 export const HOME_INTRO = {
   title: "More than 25 years of experience",
   paragraphs: [
-    "At Efilogic, we make what is on the drawings happen for real, adapting to your vision, your timeline and every piece of furniture. From guiding you through the selection to taking care of everything, from specification to installation.",
+    "At Efilogic, we make the idea behind your project a reality, adapting to your vision, your timeline and your imagination. From guiding you through the selection to taking care of everything, from specification to installation.",
   ],
 };
 
@@ -491,7 +492,7 @@ export const ABOUT = {
 export const PAGE_META = {
   home: {
     title: `Efilogic · ${TAGLINE}`,
-    description: `${TAGLINE}. ${HERO_SUBTITLE} ${ENTITY}`,
+    description: `${TAGLINE}. ${HERO_SUBTITLE.replace("\n", " ")} ${ENTITY}`,
   },
   solutions: {
     title: "Solutions · Bespoke hotel FF&E and fit-out | Efilogic",
