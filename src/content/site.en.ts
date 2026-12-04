@@ -586,7 +586,7 @@ export const UI = {
       privacidad: "You must accept the privacy policy.",
     },
   },
-  contactImageAlt: "Bali beds by the pool at Valentin Somni, with mountain views",
+  contactImageAlt: "Armchairs facing the reception desk at Valentin Somni",
   faqTitle: "Frequently asked questions",
   solutionAlt: (title: string) => `${title} in a finished hotel`,
   phaseAlt: (title: string) => `${title} phase in a hotel FF&E project`,

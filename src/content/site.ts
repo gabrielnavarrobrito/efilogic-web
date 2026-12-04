@@ -856,7 +856,7 @@ export const UI = {
     },
   },
   // Páginas interiores
-  contactImageAlt: "Camas balinesas junto a la piscina del Valentin Somni, con vistas a la sierra",
+  contactImageAlt: "Butacas frente al mostrador de recepción del Valentin Somni",
   faqTitle: "Preguntas frecuentes",
   solutionAlt: (title: string) => `${title} en un hotel terminado`,
   phaseAlt: (title: string) => `Fase de ${title.toLowerCase()} en un proyecto FF&E hotelero`,

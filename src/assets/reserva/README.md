@@ -23,12 +23,11 @@ Fotos reales del hotel terminado (no renders), que no están en la galería del 
 
 Fotos que estaban en la ficha de HD Sensarena, ahora apartada (ver
 `PROJECTS_PENDIENTES` en `src/content/site.ts`). Sus datos están por confirmar.
-`zona-comun.jpg` se usa también en Cómo trabajamos, fase de estudio y
-especificación.
+`zona-comun.jpg` estuvo en Cómo trabajamos, fase de estudio y especificación.
 
 ## otras/
 
 - `terraza-vistas-mar-posible-ia.webp`: terraza con vistas al mar que estuvo en «Soluciones a medida» de la portada. Parece una imagen generada; úsala solo si se confirma que es real.
-- `armario-abierto-con-lavabo.jpg`: armario abierto de metal y madera junto al lavabo. Estuvo en Servicios FF&E (fabricación); proyecto sin identificar.
+- `armario-abierto-con-lavabo.jpg`: armario abierto de metal y madera junto al lavabo. Estuvo en Servicios FF&E (fabricación); ahora se usa en Cómo trabajamos, fase de estudio y especificación. Proyecto sin identificar.
 - `banco-corrido-con-paneles-circulares.jpg`: banco corrido tapizado con paneles de círculos y lámparas colgantes. Estuvo en la página Para compras y PM; proyecto sin identificar.
 - `lamparas-colgantes-techo-listones.webp`: lámparas colgantes bajo un techo de listones. Estuvo en Cómo trabajamos (instalación y montaje); su sitio lo ocupa ahora el lounge que antes iba en «Nosotros» de la portada.

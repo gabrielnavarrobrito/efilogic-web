@@ -32,7 +32,7 @@ export function Home() {
         <div aria-hidden className="hero-shade absolute inset-0 -z-10" />
         <div aria-hidden className="hero-vignette absolute inset-0 -z-10" />
         <div className="wrap flex h-full flex-col justify-end pb-10 pt-28 md:pb-16 md:pt-48">
-          <h1 className="hero-rise max-w-[680px] text-[26px] font-medium leading-[1.15] sm:text-[34px] md:text-[40px] lg:text-[48px]">
+          <h1 className="hero-rise max-w-[600px] text-[24px] font-medium leading-[1.15] sm:text-[30px] md:text-[34px] lg:text-[40px]">
             {TAGLINE}
           </h1>
           <p
