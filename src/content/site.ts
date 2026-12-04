@@ -475,6 +475,30 @@ export const PROJECTS: CaseStudy[] = [
       "04-pasillo-con-azulejo-hidraulico": "pasillo con azulejo hidráulico",
     },
   },
+  {
+    slug: "hd-lobos-natura",
+    name: "HD Lobos Natura",
+    location: "Corralejo, Fuerteventura",
+    type: "Resort 4*",
+    summary:
+      "Un resort vacacional de 4 estrellas en Corralejo, al norte de Fuerteventura, con la isla de Lobos en el horizonte. Efilogic se encargó de su iluminación interior y exterior.",
+    story: [
+      "En el norte de Fuerteventura, con la isla de Lobos en el horizonte, la luz cambia el resort a lo largo del día. En el HD Lobos Natura, Efilogic se encargó de la iluminación interior y exterior.",
+      "Dentro, una luz cálida acompaña la madera del lobby, las fibras naturales y los tonos arena de salones, baños y restaurante. Fuera, la iluminación se pensó para el clima de costa: sol, viento y salitre, temporada tras temporada.",
+    ],
+    figures: [
+      { value: "4*", label: "resort vacacional en Corralejo, Fuerteventura" },
+      { value: "Iluminación", label: "interior y exterior" },
+    ],
+    photoAlts: {
+      "01-salon-con-sofa-azul": "salón con sofá azul de terciopelo y lámpara de pie de fibra",
+      "02-bano-con-azulejo-rosado": "baño con ducha de azulejo rosado y espejo de forma orgánica",
+      "03-buffet-con-lamparas-de-cuerda":
+        "buffet con lámparas colgantes de cuerda y bombilla vista",
+      "04-tumbona-doble-junto-a-la-piscina": "tumbona doble junto a la piscina",
+      "05-tumbona-doble-entre-palmeras": "tumbona doble frente a la piscina, entre palmeras",
+    },
+  },
 ];
 
 // Proyectos apartados hasta tener fotos reales: no se publican (ni ficha, ni
@@ -530,19 +554,6 @@ export const PROJECTS_PENDIENTES: CaseStudy[] = [
       { value: "Urbano", label: "cruceros, tripulaciones y viaje de negocios" },
       { value: "La Isleta", label: "junto al Puerto de La Luz y de Las Nieves" },
     ],
-  },
-  {
-    slug: "hd-lobos-natura",
-    name: "HD Lobos Natura",
-    location: "Corralejo, Fuerteventura",
-    type: "Resort 4*",
-    summary:
-      "Un resort vacacional de 4 estrellas en Corralejo, al norte de Fuerteventura, entre las dunas y el mar, con la isla de Lobos en el horizonte.",
-    story: [
-      "En el norte de Fuerteventura, con la isla de Lobos en el horizonte, la luz, el viento y la arena lo ponen todo a prueba. Equipar el HD Lobos Natura significaba diseñar para ese paisaje.",
-      "Cada pieza y cada acabado se eligieron pensando en el clima de costa, con una paleta tomada de la arena y el volcán. El resultado es un resort luminoso, sereno y preparado para muchas temporadas.",
-    ],
-    figures: [{ value: "4*", label: "resort vacacional en Corralejo, Fuerteventura" }],
   },
   {
     slug: "hd-sensarena",
@@ -858,7 +869,6 @@ export const UI = {
     },
   },
   // Páginas interiores
-  contactImageAlt: "Butacas frente al mostrador de recepción del Valentin Somni",
   faqTitle: "Preguntas frecuentes",
   solutionAlt: (title: string) => `${title} en un hotel terminado`,
   phaseAlt: (title: string) => `Fase de ${title.toLowerCase()} en un proyecto FF&E hotelero`,

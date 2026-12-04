@@ -27,9 +27,6 @@ guarda el archivo en `src/assets/images/proyectos/melia-habana/hero.jpg`.
   de la página **Sobre Efilogic**. Anclas actuales: `estudio-previo`,
   `prototipado`, `control-calidad`, `logistica`, `instalacion`.
 - `sobre-efilogic/restaurante` — foto única de la página **Sobre Efilogic**.
-- `contacto/` — la foto de la página **Contacto** (`butacas-recepcion`, copia de la galería del Valentin Somni, bajo los
-  datos y a la altura del formulario). Se importa directamente en
-  `src/pages/Contact.tsx`.
 - `proyectos/<slug-del-proyecto>/hero` — foto principal del proyecto (se usa
   tanto en el listado de **Proyectos** como en la ficha del proyecto).
 - `proyectos/<slug-del-proyecto>/habitacion` — foto de habitación, en la

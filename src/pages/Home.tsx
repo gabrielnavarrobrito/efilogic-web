@@ -3,7 +3,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { TRUSTED_BRANDS, projectMeta } from "@/content/site";
 import { Reveal, SectionTag } from "@/components/site/primitives";
 import { BrandMark, ContactForm } from "@/components/site/blocks";
@@ -49,16 +49,12 @@ export function Home() {
           className="overflow-hidden bg-blanco pt-20 pb-6 md:pt-28 md:pb-10"
           aria-labelledby="home-about"
         >
-          {/* Columna centrada: título centrado (en una línea en escritorio y
-              desplazándose en horizontal con el scroll); texto y enlace
-              alineados a la izquierda. */}
+          {/* Columna centrada con título, texto y enlace alineados a la izquierda. */}
           <div className="wrap">
-            <ScrollSlide>
-              <h2 id="home-about" className="t-h2 text-center lg:whitespace-nowrap">
+            <div className="mx-auto max-w-[720px]">
+              <h2 id="home-about" className="t-h2">
                 {HOME_INTRO.title}
               </h2>
-            </ScrollSlide>
-            <div className="mx-auto max-w-[680px]">
               <div className="mt-8 space-y-6 text-[16px] leading-relaxed md:text-[17px]">
                 {HOME_INTRO.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
@@ -142,44 +138,6 @@ export function Home() {
           </div>
         </section>
       </Reveal>
-    </div>
-  );
-}
-
-// Desplaza su contenido en horizontal según el scroll: entra desde la derecha,
-// queda centrado a media pantalla y sigue hacia la izquierda al bajar. Con
-// «reducir movimiento» activado se queda quieto.
-const SCROLL_SLIDE_PX = 160;
-
-function ScrollSlide({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight;
-      // 0 cuando el centro del título está abajo del todo, 1 arriba del todo.
-      const progress = Math.min(1, Math.max(0, 1 - (rect.top + rect.height / 2) / vh));
-      el.style.transform = `translate3d(${(0.5 - progress) * 2 * SCROLL_SLIDE_PX}px, 0, 0)`;
-    };
-    const onScroll = () => {
-      if (!frame) frame = window.requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) window.cancelAnimationFrame(frame);
-    };
-  }, []);
-  return (
-    <div ref={ref} className="will-change-transform">
-      {children}
     </div>
   );
 }

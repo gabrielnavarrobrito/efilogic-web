@@ -408,6 +408,30 @@ export const PROJECTS: CaseStudy[] = [
       "04-pasillo-con-azulejo-hidraulico": "hallway with encaustic tiles",
     },
   },
+  {
+    slug: "hd-lobos-natura",
+    name: "HD Lobos Natura",
+    location: "Corralejo, Fuerteventura",
+    type: "4* resort",
+    summary:
+      "A 4-star holiday resort in Corralejo, in the north of Fuerteventura, with the island of Lobos on the horizon. Efilogic delivered its interior and exterior lighting.",
+    story: [
+      "In the north of Fuerteventura, with the island of Lobos on the horizon, the light changes the resort throughout the day. At HD Lobos Natura, Efilogic delivered the interior and exterior lighting.",
+      "Inside, warm light follows the timber of the lobby, the natural fibres and the sand tones of the lounges, bathrooms and restaurant. Outside, the lighting was designed for a coastal climate: sun, wind and salt air, season after season.",
+    ],
+    figures: [
+      { value: "4*", label: "holiday resort in Corralejo, Fuerteventura" },
+      { value: "Lighting", label: "interior and exterior" },
+    ],
+    photoAlts: {
+      "01-salon-con-sofa-azul": "lounge with a blue velvet sofa and a woven floor lamp",
+      "02-bano-con-azulejo-rosado":
+        "bathroom with a pink-tiled shower and an organic-shaped mirror",
+      "03-buffet-con-lamparas-de-cuerda": "buffet with rope pendant lights and exposed bulbs",
+      "04-tumbona-doble-junto-a-la-piscina": "double sun lounger by the pool",
+      "05-tumbona-doble-entre-palmeras": "double sun lounger facing the pool, among palm trees",
+    },
+  },
 ];
 
 export const RESOURCES: Resource[] = [
@@ -587,7 +611,6 @@ export const UI = {
       privacidad: "You must accept the privacy policy.",
     },
   },
-  contactImageAlt: "Armchairs facing the reception desk at Valentin Somni",
   faqTitle: "Frequently asked questions",
   solutionAlt: (title: string) => `${title} in a finished hotel`,
   phaseAlt: (title: string) => `${title} phase in a hotel FF&E project`,

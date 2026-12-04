@@ -5,7 +5,7 @@ import { PageHero } from "@/components/site/primitives";
 import { ContactForm } from "@/components/site/blocks";
 import { seo } from "@/lib/seo";
 import { contentFor, localizePath, useContent, type Lang } from "@/lib/i18n";
-import contactImage from "@/assets/images/contacto/butacas-recepcion.webp";
+import logoSaffron from "@/assets/brand/efilogic-logo-saffron.png";
 
 export function contactHead(lang: Lang) {
   const { PAGE_META } = contentFor(lang);
@@ -24,9 +24,9 @@ export function ContactPage() {
   return (
     <>
       <PageHero title={UI.contactTag} />
-      {/* Formulario a la izquierda y, a la derecha, los datos en pequeño con la
-          foto debajo, estirada hasta donde acaba el formulario. En móvil, datos
-          primero y sin foto. El envoltorio evita que la regla .page-hero + *
+      {/* Formulario a la izquierda y, a la derecha, los datos en pequeño con el
+          logotipo en saffron debajo, alineado con el final del formulario. En
+          móvil, datos primero y sin logotipo. El envoltorio evita que la regla .page-hero + *
           afecte a esta fila. */}
       <div className="pb-14 md:pb-20">
         <div className="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -48,13 +48,16 @@ export function ContactPage() {
                 </a>
               </p>
             </address>
-            <div className="relative hidden min-h-[280px] flex-1 lg:block">
+            <div className="hidden flex-1 items-end lg:flex">
+              {/* Decorativo: el logotipo ya está en la cabecera. */}
               <img
-                src={contactImage}
-                alt={UI.contactImageAlt}
+                src={logoSaffron}
+                alt=""
+                width={773}
+                height={257}
                 loading="lazy"
                 decoding="async"
-                className="absolute inset-0 h-full w-full object-cover"
+                className="h-auto w-full max-w-[320px]"
               />
             </div>
           </div>
