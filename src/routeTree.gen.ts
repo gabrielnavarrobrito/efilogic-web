@@ -18,10 +18,21 @@ import { Route as PoliticaDePrivacidadRouteImport } from './routes/politica-de-p
 import { Route as ServiciosFfeRouteImport } from './routes/servicios-ffe'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SobreEfilogicRouteImport } from './routes/sobre-efilogic'
+import { Route as EnIndexRouteImport } from './routes/en/index'
+import { Route as EnAboutRouteImport } from './routes/en/about'
+import { Route as EnContactRouteImport } from './routes/en/contact'
+import { Route as EnCookiePolicyRouteImport } from './routes/en/cookie-policy'
+import { Route as EnLegalNoticeRouteImport } from './routes/en/legal-notice'
+import { Route as EnPrivacyPolicyRouteImport } from './routes/en/privacy-policy'
+import { Route as EnSolutionsRouteImport } from './routes/en/solutions'
 import { Route as ProyectosIndexRouteImport } from './routes/proyectos.index'
 import { Route as ProyectosSlugRouteImport } from './routes/proyectos.$slug'
 import { Route as RecursosIndexRouteImport } from './routes/recursos.index'
 import { Route as RecursosSlugRouteImport } from './routes/recursos.$slug'
+import { Route as EnProjectsIndexRouteImport } from './routes/en/projects.index'
+import { Route as EnProjectsSlugRouteImport } from './routes/en/projects.$slug'
+import { Route as EnResourcesIndexRouteImport } from './routes/en/resources.index'
+import { Route as EnResourcesSlugRouteImport } from './routes/en/resources.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -68,6 +79,41 @@ const SobreEfilogicRoute = SobreEfilogicRouteImport.update({
   path: '/sobre-efilogic',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnIndexRoute = EnIndexRouteImport.update({
+  id: '/en/',
+  path: '/en/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnAboutRoute = EnAboutRouteImport.update({
+  id: '/en/about',
+  path: '/en/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnContactRoute = EnContactRouteImport.update({
+  id: '/en/contact',
+  path: '/en/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnCookiePolicyRoute = EnCookiePolicyRouteImport.update({
+  id: '/en/cookie-policy',
+  path: '/en/cookie-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnLegalNoticeRoute = EnLegalNoticeRouteImport.update({
+  id: '/en/legal-notice',
+  path: '/en/legal-notice',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnPrivacyPolicyRoute = EnPrivacyPolicyRouteImport.update({
+  id: '/en/privacy-policy',
+  path: '/en/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnSolutionsRoute = EnSolutionsRouteImport.update({
+  id: '/en/solutions',
+  path: '/en/solutions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProyectosIndexRoute = ProyectosIndexRouteImport.update({
   id: '/proyectos/',
   path: '/proyectos/',
@@ -88,6 +134,26 @@ const RecursosSlugRoute = RecursosSlugRouteImport.update({
   path: '/recursos/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnProjectsIndexRoute = EnProjectsIndexRouteImport.update({
+  id: '/en/projects/',
+  path: '/en/projects/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnProjectsSlugRoute = EnProjectsSlugRouteImport.update({
+  id: '/en/projects/$slug',
+  path: '/en/projects/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnResourcesIndexRoute = EnResourcesIndexRouteImport.update({
+  id: '/en/resources/',
+  path: '/en/resources/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnResourcesSlugRoute = EnResourcesSlugRouteImport.update({
+  id: '/en/resources/$slug',
+  path: '/en/resources/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -99,10 +165,21 @@ export interface FileRoutesByFullPath {
   '/servicios-ffe': typeof ServiciosFfeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre-efilogic': typeof SobreEfilogicRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/cookie-policy': typeof EnCookiePolicyRoute
+  '/en/legal-notice': typeof EnLegalNoticeRoute
+  '/en/privacy-policy': typeof EnPrivacyPolicyRoute
+  '/en/solutions': typeof EnSolutionsRoute
   '/proyectos/$slug': typeof ProyectosSlugRoute
   '/recursos/$slug': typeof RecursosSlugRoute
+  '/en/': typeof EnIndexRoute
   '/proyectos/': typeof ProyectosIndexRoute
   '/recursos/': typeof RecursosIndexRoute
+  '/en/projects/$slug': typeof EnProjectsSlugRoute
+  '/en/resources/$slug': typeof EnResourcesSlugRoute
+  '/en/projects/': typeof EnProjectsIndexRoute
+  '/en/resources/': typeof EnResourcesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -114,10 +191,21 @@ export interface FileRoutesByTo {
   '/servicios-ffe': typeof ServiciosFfeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre-efilogic': typeof SobreEfilogicRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/cookie-policy': typeof EnCookiePolicyRoute
+  '/en/legal-notice': typeof EnLegalNoticeRoute
+  '/en/privacy-policy': typeof EnPrivacyPolicyRoute
+  '/en/solutions': typeof EnSolutionsRoute
   '/proyectos/$slug': typeof ProyectosSlugRoute
   '/recursos/$slug': typeof RecursosSlugRoute
+  '/en': typeof EnIndexRoute
   '/proyectos': typeof ProyectosIndexRoute
   '/recursos': typeof RecursosIndexRoute
+  '/en/projects/$slug': typeof EnProjectsSlugRoute
+  '/en/resources/$slug': typeof EnResourcesSlugRoute
+  '/en/projects': typeof EnProjectsIndexRoute
+  '/en/resources': typeof EnResourcesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -130,10 +218,21 @@ export interface FileRoutesById {
   '/servicios-ffe': typeof ServiciosFfeRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre-efilogic': typeof SobreEfilogicRoute
+  '/en/about': typeof EnAboutRoute
+  '/en/contact': typeof EnContactRoute
+  '/en/cookie-policy': typeof EnCookiePolicyRoute
+  '/en/legal-notice': typeof EnLegalNoticeRoute
+  '/en/privacy-policy': typeof EnPrivacyPolicyRoute
+  '/en/solutions': typeof EnSolutionsRoute
   '/proyectos/$slug': typeof ProyectosSlugRoute
   '/recursos/$slug': typeof RecursosSlugRoute
+  '/en/': typeof EnIndexRoute
   '/proyectos/': typeof ProyectosIndexRoute
   '/recursos/': typeof RecursosIndexRoute
+  '/en/projects/$slug': typeof EnProjectsSlugRoute
+  '/en/resources/$slug': typeof EnResourcesSlugRoute
+  '/en/projects/': typeof EnProjectsIndexRoute
+  '/en/resources/': typeof EnResourcesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -147,10 +246,21 @@ export interface FileRouteTypes {
     | '/servicios-ffe'
     | '/sitemap.xml'
     | '/sobre-efilogic'
+    | '/en/about'
+    | '/en/contact'
+    | '/en/cookie-policy'
+    | '/en/legal-notice'
+    | '/en/privacy-policy'
+    | '/en/solutions'
     | '/proyectos/$slug'
     | '/recursos/$slug'
+    | '/en/'
     | '/proyectos/'
     | '/recursos/'
+    | '/en/projects/$slug'
+    | '/en/resources/$slug'
+    | '/en/projects/'
+    | '/en/resources/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -162,10 +272,21 @@ export interface FileRouteTypes {
     | '/servicios-ffe'
     | '/sitemap.xml'
     | '/sobre-efilogic'
+    | '/en/about'
+    | '/en/contact'
+    | '/en/cookie-policy'
+    | '/en/legal-notice'
+    | '/en/privacy-policy'
+    | '/en/solutions'
     | '/proyectos/$slug'
     | '/recursos/$slug'
+    | '/en'
     | '/proyectos'
     | '/recursos'
+    | '/en/projects/$slug'
+    | '/en/resources/$slug'
+    | '/en/projects'
+    | '/en/resources'
   id:
     | '__root__'
     | '/'
@@ -177,10 +298,21 @@ export interface FileRouteTypes {
     | '/servicios-ffe'
     | '/sitemap.xml'
     | '/sobre-efilogic'
+    | '/en/about'
+    | '/en/contact'
+    | '/en/cookie-policy'
+    | '/en/legal-notice'
+    | '/en/privacy-policy'
+    | '/en/solutions'
     | '/proyectos/$slug'
     | '/recursos/$slug'
+    | '/en/'
     | '/proyectos/'
     | '/recursos/'
+    | '/en/projects/$slug'
+    | '/en/resources/$slug'
+    | '/en/projects/'
+    | '/en/resources/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -193,10 +325,21 @@ export interface RootRouteChildren {
   ServiciosFfeRoute: typeof ServiciosFfeRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreEfilogicRoute: typeof SobreEfilogicRoute
+  EnAboutRoute: typeof EnAboutRoute
+  EnContactRoute: typeof EnContactRoute
+  EnCookiePolicyRoute: typeof EnCookiePolicyRoute
+  EnLegalNoticeRoute: typeof EnLegalNoticeRoute
+  EnPrivacyPolicyRoute: typeof EnPrivacyPolicyRoute
+  EnSolutionsRoute: typeof EnSolutionsRoute
   ProyectosSlugRoute: typeof ProyectosSlugRoute
   RecursosSlugRoute: typeof RecursosSlugRoute
+  EnIndexRoute: typeof EnIndexRoute
   ProyectosIndexRoute: typeof ProyectosIndexRoute
   RecursosIndexRoute: typeof RecursosIndexRoute
+  EnProjectsSlugRoute: typeof EnProjectsSlugRoute
+  EnResourcesSlugRoute: typeof EnResourcesSlugRoute
+  EnProjectsIndexRoute: typeof EnProjectsIndexRoute
+  EnResourcesIndexRoute: typeof EnResourcesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -264,6 +407,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SobreEfilogicRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/': {
+      id: '/en/'
+      path: '/en'
+      fullPath: '/en/'
+      preLoaderRoute: typeof EnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/about': {
+      id: '/en/about'
+      path: '/en/about'
+      fullPath: '/en/about'
+      preLoaderRoute: typeof EnAboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/contact': {
+      id: '/en/contact'
+      path: '/en/contact'
+      fullPath: '/en/contact'
+      preLoaderRoute: typeof EnContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/cookie-policy': {
+      id: '/en/cookie-policy'
+      path: '/en/cookie-policy'
+      fullPath: '/en/cookie-policy'
+      preLoaderRoute: typeof EnCookiePolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/legal-notice': {
+      id: '/en/legal-notice'
+      path: '/en/legal-notice'
+      fullPath: '/en/legal-notice'
+      preLoaderRoute: typeof EnLegalNoticeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/privacy-policy': {
+      id: '/en/privacy-policy'
+      path: '/en/privacy-policy'
+      fullPath: '/en/privacy-policy'
+      preLoaderRoute: typeof EnPrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/solutions': {
+      id: '/en/solutions'
+      path: '/en/solutions'
+      fullPath: '/en/solutions'
+      preLoaderRoute: typeof EnSolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/proyectos/': {
       id: '/proyectos/'
       path: '/proyectos'
@@ -292,6 +484,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RecursosSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en/projects/': {
+      id: '/en/projects/'
+      path: '/en/projects'
+      fullPath: '/en/projects/'
+      preLoaderRoute: typeof EnProjectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/projects/$slug': {
+      id: '/en/projects/$slug'
+      path: '/en/projects/$slug'
+      fullPath: '/en/projects/$slug'
+      preLoaderRoute: typeof EnProjectsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/resources/': {
+      id: '/en/resources/'
+      path: '/en/resources'
+      fullPath: '/en/resources/'
+      preLoaderRoute: typeof EnResourcesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en/resources/$slug': {
+      id: '/en/resources/$slug'
+      path: '/en/resources/$slug'
+      fullPath: '/en/resources/$slug'
+      preLoaderRoute: typeof EnResourcesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -305,10 +525,21 @@ const rootRouteChildren: RootRouteChildren = {
   ServiciosFfeRoute: ServiciosFfeRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreEfilogicRoute: SobreEfilogicRoute,
+  EnAboutRoute: EnAboutRoute,
+  EnContactRoute: EnContactRoute,
+  EnCookiePolicyRoute: EnCookiePolicyRoute,
+  EnLegalNoticeRoute: EnLegalNoticeRoute,
+  EnPrivacyPolicyRoute: EnPrivacyPolicyRoute,
+  EnSolutionsRoute: EnSolutionsRoute,
   ProyectosSlugRoute: ProyectosSlugRoute,
   RecursosSlugRoute: RecursosSlugRoute,
+  EnIndexRoute: EnIndexRoute,
   ProyectosIndexRoute: ProyectosIndexRoute,
   RecursosIndexRoute: RecursosIndexRoute,
+  EnProjectsSlugRoute: EnProjectsSlugRoute,
+  EnResourcesSlugRoute: EnResourcesSlugRoute,
+  EnProjectsIndexRoute: EnProjectsIndexRoute,
+  EnResourcesIndexRoute: EnResourcesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

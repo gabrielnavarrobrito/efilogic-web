@@ -1,7 +1,7 @@
 # Efilogic — configuración de Apache para Dinahosting
 # Se copia tal cual a la raíz de la web (public_html) con el resto de dist/client.
 
-Options -Indexes -MultiViews
+Options -Indexes -MultiViews -ExecCGI
 DirectoryIndex index.html index.php
 AddDefaultCharset utf-8
 ServerSignature Off
@@ -23,8 +23,10 @@ ServerSignature Off
   # Bloquea copias de seguridad, configuración y código fuente
   RewriteRule \.(bak|old|orig|swp|sql|log|ini|env|md|map|lock|ts|tsx)$ - [F,L,NC]
 
-  # Solo existe un PHP público: el formulario de contacto
-  RewriteCond %{REQUEST_URI} \.php$ [NC]
+  # Solo se ejecuta un script en todo el servidor: el formulario de contacto.
+  # Cualquier otro (también con extensiones alternativas que usan las puertas
+  # traseras, como .phtml, .php5 o .phar) se bloquea aunque alguien lo suba.
+  RewriteCond %{REQUEST_URI} \.(php[0-9]?|pht|phtml|phar|phps|inc|cgi|pl|py|sh|asp|aspx|jsp)$ [NC]
   RewriteCond %{REQUEST_URI} !^/api/contact\.php$ [NC]
   RewriteRule ^ - [F,L]
 
@@ -55,6 +57,7 @@ ServerSignature Off
 DirectorySlash Off
 ErrorDocument 403 /404.html
 ErrorDocument 404 /404.html
+
 
 # --- Cabeceras de seguridad -----------------------------------------------
 # La Content-Security-Policy con hashes va en un <meta> de cada página

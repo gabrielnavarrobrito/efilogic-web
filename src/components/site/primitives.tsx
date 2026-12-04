@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { CTA_LABEL } from "@/content/site";
+import { useContent } from "@/lib/i18n";
 import { getSlotImage } from "@/content/images";
 
 export function Eyebrow({ children, className }: { children: ReactNode; className?: string }) {
@@ -37,8 +37,9 @@ export function SectionHeader({
 
 /** Llamada a contacto: texto en mayúsculas subrayado en ámbar, sin caja. */
 export function PrimaryCTA({ className }: { className?: string }) {
+  const { CTA_LABEL, path } = useContent();
   return (
-    <Link to="/contacto" className={cn("btn-link", className)}>
+    <Link to={path("/contacto")} className={cn("btn-link", className)}>
       {CTA_LABEL}
     </Link>
   );
@@ -133,18 +134,25 @@ export function EditorialImage({
   /** Hueco de foto definido en src/content/images.ts (ver SLOTS). */
   slot?: string;
 }) {
+  const { UI } = useContent();
   const resolvedSrc = src ?? (slot ? getSlotImage(slot) : undefined);
   return (
     <figure className={cn("relative w-full", className)} style={{ aspectRatio: ratio }}>
       {resolvedSrc ? (
-        <img src={resolvedSrc} alt={alt} loading="lazy" className="h-full w-full object-cover" />
+        <img
+          src={resolvedSrc}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover"
+        />
       ) : (
         <div
           role="img"
           aria-label={alt}
           className="placeholder-img flex h-full w-full items-center justify-center"
         >
-          <span className="t-eyebrow opacity-60">Imagen de proyecto · sustituir</span>
+          <span className="t-eyebrow opacity-60">{UI.imagePlaceholder}</span>
         </div>
       )}
       {caption && (
@@ -214,7 +222,7 @@ export function Stat({
 export function PageHero({ title }: { title: ReactNode }) {
   return (
     <section className="page-hero bg-blanco">
-      <div className="wrap pt-12 pb-8 md:pt-20 md:pb-10">
+      <div className="wrap pt-12 pb-12 md:pt-20 md:pb-16">
         <h1 className="t-h1 max-w-4xl">{title}</h1>
       </div>
     </section>

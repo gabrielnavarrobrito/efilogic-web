@@ -5,6 +5,15 @@ on:
     branches:
       - main
 
+# Seguridad: el flujo solo puede leer el repositorio (no escribir en él), y
+# nunca hay dos subidas a la vez.
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     name: Deploy
@@ -12,17 +21,27 @@ jobs:
 
     steps:
       - name: Checkout código
-        uses: actions/checkout@v4
+        # Acciones fijadas a un commit concreto (no a una etiqueta que su autor
+        # podría mover): así nadie puede colar código en el despliegue.
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
 
       - name: Configurar Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           # package.json exige Node >= 22.
           node-version: '22'
           cache: 'npm'
 
       - name: Instalar dependencias
-        run: npm ci
+        # Instala exactamente lo que fija package-lock.json, sin scripts de
+        # instalación de terceros (vía habitual de paquetes maliciosos).
+        run: npm ci --ignore-scripts
+
+      - name: Auditoría de dependencias
+        # Se detiene si alguna dependencia de la web tiene una vulnerabilidad grave conocida.
+        run: npm audit --omit=dev --audit-level=high
 
       - name: Lint y tests
         run: |
@@ -33,7 +52,7 @@ jobs:
         run: npm run build
 
       - name: Deploy por FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+        uses: SamKirkland/FTP-Deploy-Action@8a24039354ee91000cb948cb4a1dbdf1a1b94a3c # v4.3.4
         with:
           server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USER }}

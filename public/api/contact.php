@@ -161,6 +161,7 @@ if (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) $errors[] = 'email';
 if ($data['empresa'] === '') $errors[] = 'empresa';
 if (!in_array($data['perfil'], PERFILES, true)) $errors[] = 'perfil';
 if (mb_strlen($data['descripcion']) < 10) $errors[] = 'descripcion';
+if (($input['privacidad'] ?? null) !== true) $errors[] = 'privacidad';
 if ($errors) {
     respond(422, ['ok' => false, 'error' => 'validation', 'fields' => $errors]);
 }

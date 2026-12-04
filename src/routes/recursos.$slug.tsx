@@ -1,77 +1,12 @@
-import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { RESOURCES } from "@/content/site";
-import { SLOTS } from "@/content/images";
-import { EditorialImage, PageHero, PrimaryCTA } from "@/components/site/primitives";
-import { seo } from "@/lib/seo";
+import { createFileRoute } from "@tanstack/react-router";
+import { ResourcePage, loadResource, resourceHead } from "@/pages/Resource";
 
 export const Route = createFileRoute("/recursos/$slug")({
-  loader: ({ params }) => {
-    const resource = RESOURCES.find((r) => r.slug === params.slug);
-    if (!resource) throw notFound();
-    return { resource };
-  },
-  head: ({ loaderData, params }) =>
-    loaderData
-      ? seo({
-          title: `${loaderData.resource.title} | Efilogic`,
-          description: loaderData.resource.excerpt,
-          path: `/recursos/${params.slug}`,
-          type: "article",
-          crumbs: [
-            { name: "Recursos", path: "/recursos" },
-            { name: loaderData.resource.title, path: `/recursos/${params.slug}` },
-          ],
-          jsonLd: [
-            {
-              "@context": "https://schema.org",
-              "@type": "Article",
-              headline: loaderData.resource.title,
-              description: loaderData.resource.excerpt,
-              datePublished: loaderData.resource.date,
-              inLanguage: "es-ES",
-              author: { "@type": "Organization", name: "Efilogic" },
-              publisher: { "@type": "Organization", name: "Efilogic" },
-            },
-          ],
-        })
-      : {
-          meta: [
-            { title: "Recurso no disponible | Efilogic" },
-            { name: "robots", content: "noindex" },
-          ],
-        },
+  loader: ({ params }) => loadResource("es", params.slug),
+  head: ({ loaderData, params }) => resourceHead("es", loaderData?.resource, params.slug),
   component: Page,
 });
 
 function Page() {
-  const { resource: r } = Route.useLoaderData();
-  return (
-    <>
-      <article>
-        <PageHero title={r.title} />
-        <div className="wrap section-y grid gap-16 md:grid-cols-12">
-          <div className="space-y-6 md:col-span-7">
-            {r.body.map((p, i) => (
-              <p key={i} className={i === 0 ? "t-lead" : ""}>
-                {p}
-              </p>
-            ))}
-            <div className="flex flex-wrap items-center gap-8 pt-10">
-              <PrimaryCTA />
-              <Link to="/recursos" className="link-text font-medium">
-                Más recursos
-              </Link>
-            </div>
-          </div>
-          <div className="md:col-span-4 md:col-start-9">
-            <EditorialImage
-              alt={`Imagen editorial: ${r.title}`}
-              ratio="4/5"
-              slot={SLOTS.recursos(r.slug)}
-            />
-          </div>
-        </div>
-      </article>
-    </>
-  );
+  return <ResourcePage resource={Route.useLoaderData().resource} />;
 }

@@ -11,6 +11,11 @@ ni de ningún backend externo salvo Resend para el envío del formulario.
   de proyectos.
 - Todo el texto editable vive en `src/content/site.ts`; las fotos por hueco en
   `src/assets/images/` (ver su README).
+- La web está en español (raíz) y en inglés (`/en`, URLs en inglés). Cada texto
+  nuevo va en `src/content/site.ts` y su traducción en `src/content/site.en.ts`
+  (TypeScript avisa si falta). Los enlaces internos se escriben en español y se
+  pasan por `path()` de `useContent()` (ver `src/lib/i18n.ts`). Las páginas
+  viven en `src/pages/`; `src/routes/` y `src/routes/en/` solo las conectan.
 - No añadas scripts, fuentes ni imágenes de terceros (CDN, Google Fonts,
   analítica…) sin actualizar la CSP de `scripts/postbuild.mjs`.
 - Nunca subas secretos al repositorio. La clave de Resend vive en

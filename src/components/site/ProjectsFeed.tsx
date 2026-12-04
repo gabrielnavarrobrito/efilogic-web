@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { PROJECTS } from "@/content/site";
+import type { CaseStudy } from "@/content/site";
+import { useContent } from "@/lib/i18n";
 import { SLOTS, getFolderImages, getSlotImage } from "@/content/images";
 
 type FeedPhoto = { src: string; slug: string; name: string; location: string };
@@ -26,7 +27,7 @@ function projectPhotos(slug: string): string[] {
  * alternando proyecto a proyecto (una foto de cada uno por vuelta) para que
  * el muro no se quede mucho rato en el mismo hotel.
  */
-function feedFor(currentSlug: string): FeedPhoto[] {
+function feedFor(PROJECTS: CaseStudy[], currentSlug: string): FeedPhoto[] {
   const start = PROJECTS.findIndex((p) => p.slug === currentSlug);
   const others = [...PROJECTS.slice(start + 1), ...PROJECTS.slice(0, Math.max(start, 0))];
   const lists = others.map((p) =>
@@ -51,7 +52,8 @@ function feedFor(currentSlug: string): FeedPhoto[] {
  * cargando más fotos al bajar; cada foto lleva a su proyecto.
  */
 export function ProjectsFeed({ currentSlug }: { currentSlug: string }) {
-  const feed = feedFor(currentSlug);
+  const { PROJECTS, UI, path } = useContent();
+  const feed = feedFor(PROJECTS, currentSlug);
   const [count, setCount] = useState(BATCH);
   const sentinel = useRef<HTMLDivElement>(null);
 
@@ -74,22 +76,18 @@ export function ProjectsFeed({ currentSlug }: { currentSlug: string }) {
     <section className="bg-blanco section-y" aria-labelledby="mas-proyectos">
       <div className="wrap">
         <h2 id="mas-proyectos" className="t-h2">
-          Más proyectos
+          {UI.moreProjects}
         </h2>
-        <ul className="mt-12 gap-6 sm:columns-2 lg:columns-3">
+        {/* Rejilla de huecos fijos: cada foto tiene su sitio antes de cargar,
+            así nada se recoloca mientras van llegando. */}
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {feed.slice(0, count).map((photo) => (
-            <li key={photo.src} className="mb-6 break-inside-avoid">
+            <li key={photo.src}>
               <Link
-                to="/proyectos/$slug"
-                params={{ slug: photo.slug }}
-                className="group relative block overflow-hidden bg-grafito text-blanco"
+                to={path(`/proyectos/${photo.slug}`)}
+                className="group relative block aspect-[4/3] overflow-hidden bg-crema"
               >
-                <img
-                  src={photo.src}
-                  alt={`${photo.name}, ${photo.location}`}
-                  loading="lazy"
-                  className="w-full transition-transform duration-700 group-hover:scale-[1.03]"
-                />
+                <FeedImage src={photo.src} alt={`${photo.name}, ${photo.location}`} />
               </Link>
             </li>
           ))}
@@ -97,5 +95,28 @@ export function ProjectsFeed({ currentSlug }: { currentSlug: string }) {
         <div ref={sentinel} aria-hidden />
       </div>
     </section>
+  );
+}
+
+/** Foto del muro: aparece con un fundido suave cuando termina de cargar. */
+function FeedImage({ src, alt }: { src: string; alt: string }) {
+  const ref = useRef<HTMLImageElement>(null);
+  const [loaded, setLoaded] = useState(false);
+  // Si ya estaba en caché, puede haber cargado antes de que React la vea.
+  useEffect(() => {
+    if (ref.current?.complete) setLoaded(true);
+  }, []);
+  return (
+    <img
+      ref={ref}
+      src={src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onLoad={() => setLoaded(true)}
+      className={`absolute inset-0 h-full w-full object-cover transition-[opacity,transform] duration-700 group-hover:scale-[1.03] ${
+        loaded ? "opacity-100" : "opacity-0"
+      }`}
+    />
   );
 }

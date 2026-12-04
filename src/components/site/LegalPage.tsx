@@ -1,8 +1,28 @@
-import { LEGAL_PAGES } from "@/content/site";
+// Cada página exporta su componente y la función head que usan las rutas de
+// los dos idiomas (src/routes y src/routes/en).
+/* eslint-disable react-refresh/only-export-components */
+import type { LEGAL_PAGES } from "@/content/site";
+import { seo } from "@/lib/seo";
+import { contentFor, localizePath, useContent, type Lang } from "@/lib/i18n";
 import { PageHero } from "./primitives";
 
+type LegalSlug = keyof typeof LEGAL_PAGES;
+
+export function legalHead(lang: Lang, slug: LegalSlug) {
+  const page = contentFor(lang).LEGAL_PAGES[slug];
+  const path = localizePath(`/${slug}`, lang);
+  return seo({
+    title: `${page.title} | Efilogic`,
+    description: page.description,
+    path,
+    lang,
+    crumbs: [{ name: page.title, path }],
+  });
+}
+
 /** Plantilla de las páginas legales (aviso legal, privacidad, cookies). */
-export function LegalPage({ slug }: { slug: keyof typeof LEGAL_PAGES }) {
+export function LegalPage({ slug }: { slug: LegalSlug }) {
+  const { LEGAL_PAGES, UI } = useContent();
   const page = LEGAL_PAGES[slug];
   return (
     <>
@@ -21,9 +41,9 @@ export function LegalPage({ slug }: { slug: keyof typeof LEGAL_PAGES }) {
               </div>
             ))}
             <p className="t-eyebrow text-grafito/60">
-              Última actualización:{" "}
+              {UI.lastUpdated}{" "}
               <time dateTime={page.updated}>
-                {new Date(page.updated).toLocaleDateString("es-ES", {
+                {new Date(page.updated).toLocaleDateString(UI.dateLocale, {
                   day: "numeric",
                   month: "long",
                   year: "numeric",

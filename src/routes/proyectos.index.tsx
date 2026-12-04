@@ -1,36 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PROJECTS } from "@/content/site";
-import { PageHero, Reveal } from "@/components/site/primitives";
-import { ProjectCard } from "@/components/site/blocks";
-import { seo } from "@/lib/seo";
+import { ProjectsPage, projectsHead } from "@/pages/Projects";
 
 export const Route = createFileRoute("/proyectos/")({
-  head: () =>
-    seo({
-      title: "Proyectos FF&E hoteleros · Casos | Efilogic",
-      description:
-        "Proyectos de FF&E para aperturas y renovaciones hoteleras: cómo se equipó cada hotel, del primer plano a la llegada del primer huésped.",
-      path: "/proyectos",
-      crumbs: [{ name: "Proyectos", path: "/proyectos" }],
-    }),
-  component: Page,
+  head: () => projectsHead("es"),
+  component: ProjectsPage,
 });
-
-function Page() {
-  return (
-    <>
-      <PageHero title="Proyectos" />
-      <section className="bg-blanco pb-20 md:pb-28">
-        <ul className="wrap grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-16">
-          {PROJECTS.map((c) => (
-            <li key={c.slug}>
-              <Reveal>
-                <ProjectCard c={c} />
-              </Reveal>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </>
-  );
-}

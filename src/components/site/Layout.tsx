@@ -2,35 +2,32 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { useEffect, useState, type FocusEvent } from "react";
 import { Logo } from "./Logo";
-import {
-  LEGAL_LINKS,
-  MENU,
-  PROJECTS,
-  SEDE,
-  SOCIALS,
-  SEARCH_PAGES,
-  type MenuLink,
-} from "@/content/site";
+import { LANG_NAMES, SOCIALS, type MenuLink } from "@/content/site";
+import { LANGS, switchLangPath, useContent, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-// Desplegables de escritorio: qué enlaces muestra cada uno y cuántos van por
-// columna. Las columnas se rellenan de arriba abajo.
-const MEGA_MENUS: Record<string, { items: MenuLink[]; perColumn: number }> = {
-  Soluciones: {
-    items: MENU.find((m) => m.label === "Soluciones")?.children ?? [],
-    perColumn: 2,
-  },
-  Nosotros: {
-    items: MENU.find((m) => m.label === "Nosotros")?.children ?? [],
-    perColumn: 1,
-  },
-  Proyectos: {
-    items: PROJECTS.map((p) => ({ label: p.name, to: `/proyectos/${p.slug}` })),
-    // Tres por columna; si hay más de 12 proyectos, se alargan las columnas
-    // para no pasar de cuatro.
-    perColumn: Math.max(3, Math.ceil(PROJECTS.length / 4)),
-  },
-};
+// Desplegables de escritorio: qué enlaces muestra cada uno (por la ruta del
+// menú, igual en los dos idiomas) y cuántos van por columna. Las columnas se
+// rellenan de arriba abajo.
+function useMegaMenus(): Record<string, { items: MenuLink[]; perColumn: number }> {
+  const { MENU, PROJECTS } = useContent();
+  return {
+    "/servicios-ffe": {
+      items: MENU.find((m) => m.to === "/servicios-ffe")?.children ?? [],
+      perColumn: 2,
+    },
+    "/sobre-efilogic": {
+      items: MENU.find((m) => m.to === "/sobre-efilogic")?.children ?? [],
+      perColumn: 1,
+    },
+    "/proyectos": {
+      items: PROJECTS.map((p) => ({ label: p.name, to: `/proyectos/${p.slug}` })),
+      // Tres por columna; si hay más de 12 proyectos, se alargan las columnas
+      // para no pasar de cuatro.
+      perColumn: Math.max(3, Math.ceil(PROJECTS.length / 4)),
+    },
+  };
+}
 
 function toColumns<T>(items: T[], perColumn: number): T[][] {
   const cols: T[][] = [];
@@ -39,6 +36,8 @@ function toColumns<T>(items: T[], perColumn: number): T[][] {
 }
 
 export function Header() {
+  const { MENU, SEARCH_PAGES, UI, lang, path } = useContent();
+  const MEGA_MENUS = useMegaMenus();
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -49,7 +48,10 @@ export function Header() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   // Páginas con foto a sangre arriba (portada y fichas de proyecto): el header
   // flota transparente sobre la foto hasta que se hace scroll.
-  const overHero = pathname === "/" || /^\/proyectos\/[^/]+$/.test(pathname);
+  const overHero =
+    pathname === "/" ||
+    pathname === "/en" ||
+    /^(\/en\/projects|\/proyectos)\/[^/]+$/.test(pathname);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -88,14 +90,14 @@ export function Header() {
       )}
     >
       <div className="wrap flex h-[72px] items-center justify-between gap-4">
-        <Link to="/" aria-label="Efilogic, inicio" className="py-2">
+        <Link to={path("/")} aria-label={UI.homeLabel} className="py-2">
           <Logo variant={transparent || megaOpen ? "white" : "graphite"} className="h-10 md:h-11" />
         </Link>
 
-        <nav aria-label="Principal" className="hidden lg:block">
+        <nav aria-label={UI.mainNav} className="hidden lg:block">
           <ul className="flex items-center gap-8">
             {MENU.map((m) => {
-              const panel = MEGA_MENUS[m.label];
+              const panel = MEGA_MENUS[m.to];
               const isOpen = mega === m.label;
               return (
                 <li
@@ -112,10 +114,9 @@ export function Header() {
                     : {})}
                 >
                   <Link
-                    to={m.to}
+                    to={path(m.to)}
                     onClick={closeMega}
                     className="flex items-center gap-1.5 py-6 text-[15px] font-semibold"
-                    activeOptions={{ exact: m.to === "/" }}
                   >
                     <span className={cn("draw-line", isOpen && "is-drawn")}>{m.label}</span>
                   </Link>
@@ -138,7 +139,7 @@ export function Header() {
                               {col.map((c) => (
                                 <li key={c.label}>
                                   <Link
-                                    to={c.to}
+                                    to={path(c.to)}
                                     {...(c.hash ? { hash: c.hash } : {})}
                                     onClick={closeMega}
                                     className="draw-line text-[17px] font-medium"
@@ -162,7 +163,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            aria-label="Buscar"
+            aria-label={UI.search}
             aria-expanded={searchOpen}
             onClick={() => setSearchOpen((s) => !s)}
             className="flex h-11 w-11 cursor-pointer items-center justify-center"
@@ -172,18 +173,29 @@ export function Header() {
           <div className="group relative">
             <button
               type="button"
-              aria-label="Idioma: español"
+              aria-label={UI.language}
               className="flex h-11 cursor-pointer items-center gap-1 px-2 text-[14px] font-semibold tracking-[0.06em]"
             >
-              ES <ChevronDown strokeWidth={1.5} className="h-4 w-4" aria-hidden />
+              {lang.toUpperCase()} <ChevronDown strokeWidth={1.5} className="h-4 w-4" aria-hidden />
             </button>
+            {/* Misma página en el otro idioma. */}
             <ul className="invisible absolute right-0 top-full w-40 border border-line bg-blanco py-2 text-grafito opacity-0 transition-opacity duration-300 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
-              <li>
-                <span className="block px-5 py-2 text-[14px] font-semibold">Español</span>
-              </li>
-              <li>
-                <span className="block px-5 py-2 text-[14px] opacity-60">English · pronto</span>
-              </li>
+              {LANGS.map((l: Lang) => (
+                <li key={l}>
+                  <Link
+                    to={switchLangPath(pathname, l)}
+                    hrefLang={l}
+                    lang={l}
+                    aria-current={l === lang ? "true" : undefined}
+                    className={cn(
+                      "block px-5 py-2 text-[14px]",
+                      l === lang ? "font-semibold" : "hover:text-ambar",
+                    )}
+                  >
+                    {LANG_NAMES[l]}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
           <button
@@ -191,7 +203,7 @@ export function Header() {
             className="flex h-11 w-11 cursor-pointer items-center justify-center lg:hidden"
             aria-expanded={open}
             aria-controls="menu-movil"
-            aria-label={open ? "Cerrar menú" : "Abrir menú"}
+            aria-label={open ? UI.closeMenu : UI.openMenu}
             onClick={() => setOpen((o) => !o)}
           >
             {open ? <X strokeWidth={1.5} /> : <Menu strokeWidth={1.5} />}
@@ -203,7 +215,7 @@ export function Header() {
         <div className="bg-blanco text-grafito">
           <div className="wrap py-8">
             <label htmlFor="buscar" className="t-eyebrow">
-              Buscar en Efilogic
+              {UI.searchLabel}
             </label>
             <input
               id="buscar"
@@ -211,17 +223,17 @@ export function Header() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="field text-[22px]"
-              placeholder="Servicios, proyectos, recursos…"
+              placeholder={UI.searchPlaceholder}
             />
             <ul className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               {results.map((r) => (
                 <li key={r.to}>
-                  <Link to={r.to} className="link-text text-[16px]">
+                  <Link to={path(r.to)} className="link-text text-[16px]">
                     {r.label}
                   </Link>
                 </li>
               ))}
-              {results.length === 0 && <li className="text-[16px]">Sin resultados.</li>}
+              {results.length === 0 && <li className="text-[16px]">{UI.noResults}</li>}
             </ul>
           </div>
         </div>
@@ -230,13 +242,13 @@ export function Header() {
       {open && (
         <nav
           id="menu-movil"
-          aria-label="Menú móvil"
+          aria-label={UI.mobileNav}
           className="border-t border-line bg-blanco text-grafito lg:hidden"
         >
           <ul className="wrap flex flex-col py-6">
             {MENU.map((m) => (
               <li key={m.label} className="border-b border-line py-2">
-                <Link to={m.to} className="block py-3 text-[18px] font-semibold">
+                <Link to={path(m.to)} className="block py-3 text-[18px] font-semibold">
                   {m.label}
                 </Link>
                 {m.children && (
@@ -244,7 +256,7 @@ export function Header() {
                     {m.children.map((c) => (
                       <li key={c.label}>
                         <Link
-                          to={c.to}
+                          to={path(c.to)}
                           {...(c.hash ? { hash: c.hash } : {})}
                           className="block py-2 text-[16px]"
                         >
@@ -264,24 +276,27 @@ export function Header() {
 }
 
 export function Footer() {
+  const { LEGAL_LINKS, MENU, SEDE, SEDE_CHINA, TAGLINE, UI, path } = useContent();
   return (
     <footer className="relative isolate overflow-hidden bg-grafito text-blanco">
       <div className="wrap py-20 md:py-24">
         <div className="grid gap-14 md:grid-cols-12">
           <div className="md:col-span-4">
             <Logo variant="white" className="h-10 md:h-12" />
-            <p className="mt-8 max-w-sm text-[15px] leading-relaxed">
-              FF&E y equipamiento contract para proyectos hoteleros.
-            </p>
+            <p className="mt-8 max-w-sm text-[15px] leading-relaxed">{TAGLINE}.</p>
           </div>
-          <nav aria-label="Pie de página" className="grid grid-cols-2 gap-10 md:col-span-5">
-            {MENU.filter((m) => m.children).map((m) => (
+          <nav aria-label={UI.footerNav} className="md:col-span-2">
+            {MENU.filter((m) => m.to === "/sobre-efilogic").map((m) => (
               <div key={m.label}>
                 <p className="t-eyebrow mb-5">{m.label}</p>
                 <ul className="space-y-3 text-[15px]">
                   {m.children?.map((c) => (
                     <li key={c.label}>
-                      <Link to={c.to} {...(c.hash ? { hash: c.hash } : {})} className="draw-line">
+                      <Link
+                        to={path(c.to)}
+                        {...(c.hash ? { hash: c.hash } : {})}
+                        className="draw-line"
+                      >
                         {c.label}
                       </Link>
                     </li>
@@ -291,14 +306,14 @@ export function Footer() {
             ))}
           </nav>
           <address className="text-[15px] not-italic md:col-span-3">
-            <p className="t-eyebrow mb-5">Sede Gran Canaria</p>
+            <p className="t-eyebrow mb-5">{UI.hqGranCanaria}</p>
             <p className="leading-relaxed">
-              C. Nicolás Estévanez 53, Local Izquierdo
+              {SEDE.address[0]}
               <br />
-              35007 Las Palmas de Gran Canaria
+              {SEDE.address[1]}
             </p>
             <p className="mt-4">
-              T.{" "}
+              {UI.phonePrefix}{" "}
               <a href={SEDE.phoneHref} className="draw-line">
                 {SEDE.phone}
               </a>
@@ -308,7 +323,17 @@ export function Footer() {
                 {SEDE.email}
               </a>
             </p>
-            <ul className="mt-8 flex gap-5" aria-label="Redes sociales">
+          </address>
+          <div className="text-[15px] md:col-span-3">
+            <address className="not-italic">
+              <p className="t-eyebrow mb-5">{UI.hqChina}</p>
+              <p className="leading-relaxed">
+                {SEDE_CHINA.address[0]}
+                <br />
+                {SEDE_CHINA.address[1]}
+              </p>
+            </address>
+            <ul className="mt-8 flex gap-5" aria-label={UI.socials}>
               {SOCIALS.map((s) => (
                 <li key={s.key}>
                   <a
@@ -323,14 +348,14 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </address>
+          </div>
         </div>
         <div className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-ambar pt-8 md:flex-row md:items-center">
-          <p className="text-[13px]">© 2027 Efilogic. Todos los derechos reservados.</p>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[13px]" aria-label="Información legal">
+          <p className="text-[13px]">{UI.copyright}</p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[13px]" aria-label={UI.legalInfo}>
             {LEGAL_LINKS.map((l) => (
               <li key={l.to}>
-                <Link to={l.to} className="draw-line">
+                <Link to={path(l.to)} className="draw-line">
                   {l.label}
                 </Link>
               </li>
@@ -343,7 +368,22 @@ export function Footer() {
 }
 
 /** Iconos de redes en línea (sin cargar nada de terceros). */
-function SocialIcon({ name }: { name: "instagram" | "linkedin" }) {
+function SocialIcon({ name }: { name: "whatsapp" | "instagram" | "linkedin" }) {
+  if (name === "whatsapp")
+    return (
+      <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" aria-hidden fill="none">
+        <path
+          d="M3 21l1.35-4.6A9.25 9.25 0 1 1 7.7 19.75z"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M9.05 7.1c.35-.15.75 0 .92.33l.95 1.95c.15.3.08.67-.17.9l-.68.62c.6 1.35 1.65 2.4 3 3l.62-.68c.23-.25.6-.32.9-.17l1.95.95c.33.17.48.57.33.92-.42 1-1.42 1.6-2.5 1.45-3.2-.45-5.75-3-6.2-6.2-.15-1.08.45-2.08 1.45-2.5z"
+          fill="currentColor"
+        />
+      </svg>
+    );
   if (name === "instagram")
     return (
       <svg viewBox="0 0 24 24" className="h-[22px] w-[22px]" aria-hidden fill="none">

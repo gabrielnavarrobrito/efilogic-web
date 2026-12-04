@@ -2,7 +2,8 @@ import * as AccordionPrimitive from "@radix-ui/react-accordion";
 import { Link } from "@tanstack/react-router";
 import { Plus } from "lucide-react";
 import { useRef, useState, type FormEvent } from "react";
-import { PERFILES, projectMeta, type CaseStudy as CaseT, type Resource } from "@/content/site";
+import type { CaseStudy as CaseT, Resource } from "@/content/site";
+import { useContent } from "@/lib/i18n";
 import { SLOTS, getSlotImage } from "@/content/images";
 import { getBrandLogo } from "@/content/logos";
 import { EditorialImage, Eyebrow } from "./primitives";
@@ -82,20 +83,21 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 
 /** Tarjeta de proyecto para la rejilla de /proyectos: foto, nombre y lugar. */
 export function ProjectCard({ c }: { c: CaseT }) {
+  const { UI, path } = useContent();
   const src = getSlotImage(SLOTS.proyectos(c.slug).hero);
   return (
-    <Link to="/proyectos/$slug" params={{ slug: c.slug }} className="group draw-group block">
+    <Link to={path(`/proyectos/${c.slug}`)} className="group draw-group block">
       <div className="relative aspect-[3/2] overflow-hidden bg-crema">
         {src ? (
           <img
             src={src}
-            alt={`Interior terminado de ${c.name}, ${c.location}`}
+            alt={UI.projectCardAlt(c.name, c.location)}
             loading="lazy"
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
           />
         ) : (
           <div className="placeholder-img flex h-full w-full items-center justify-center">
-            <span className="t-eyebrow opacity-60">Imagen de proyecto · sustituir</span>
+            <span className="t-eyebrow opacity-60">{UI.imagePlaceholder}</span>
           </div>
         )}
       </div>
@@ -108,34 +110,34 @@ export function ProjectCard({ c }: { c: CaseT }) {
 }
 
 export function ResourceCard({ r }: { r: Resource }) {
+  const { UI, path } = useContent();
   return (
     <Link
-      to="/recursos/$slug"
-      params={{ slug: r.slug }}
+      to={path(`/recursos/${r.slug}`)}
       className="card-edit group draw-group flex h-full flex-col bg-blanco"
     >
-      <EditorialImage
-        alt={`Imagen editorial: ${r.title}`}
-        ratio="3/2"
-        slot={SLOTS.recursos(r.slug)}
-      />
+      <EditorialImage alt={UI.resourceAlt(r.title)} ratio="3/2" slot={SLOTS.recursos(r.slug)} />
       <div className="flex flex-1 flex-col p-8">
         <span className="tag self-start">{r.kind}</span>
         <h3 className="mt-5 text-[21px] font-medium leading-snug">{r.title}</h3>
         <p className="mt-3 text-[16px] leading-relaxed">{r.excerpt}</p>
         <span className="mt-auto pt-6 text-[14px] font-semibold">
-          <span className="link-text">Leer</span>
+          <span className="link-text">{UI.read}</span>
         </span>
       </div>
     </Link>
   );
 }
 
-type Errors = Partial<Record<"nombre" | "email" | "empresa" | "perfil" | "descripcion", string>>;
+type Errors = Partial<
+  Record<"nombre" | "email" | "empresa" | "perfil" | "descripcion" | "privacidad", string>
+>;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const CONTACT_ENDPOINT = "/api/contact.php";
 
 export function ContactForm() {
+  const { CTA_LABEL, PERFILES, UI, path } = useContent();
+  const T = UI.form;
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   // Marca de tiempo para descartar envíos automáticos instantáneos (ver public/api/contact.php).
@@ -150,13 +152,15 @@ export function ContactForm() {
       empresa: String(fd.get("empresa") ?? "").trim(),
       perfil: String(fd.get("perfil") ?? ""),
       descripcion: String(fd.get("descripcion") ?? "").trim(),
+      privacidad: fd.get("privacidad") === "on",
     };
     const errs: Errors = {};
-    if (!data.nombre) errs.nombre = "Indica tu nombre.";
-    if (!EMAIL_RE.test(data.email)) errs.email = "Indica un email profesional válido.";
-    if (!data.empresa) errs.empresa = "Indica tu empresa o estudio.";
-    if (!PERFILES.some((p) => p.value === data.perfil)) errs.perfil = "Selecciona tu perfil.";
-    if (data.descripcion.length < 10) errs.descripcion = "Cuéntanos algo más sobre tu proyecto.";
+    if (!data.nombre) errs.nombre = T.errors.nombre;
+    if (!EMAIL_RE.test(data.email)) errs.email = T.errors.email;
+    if (!data.empresa) errs.empresa = T.errors.empresa;
+    if (!PERFILES.some((p) => p.value === data.perfil)) errs.perfil = T.errors.perfil;
+    if (data.descripcion.length < 10) errs.descripcion = T.errors.descripcion;
+    if (!data.privacidad) errs.privacidad = T.errors.privacidad;
     setErrors(errs);
     if (Object.keys(errs).length) return;
 
@@ -181,12 +185,9 @@ export function ContactForm() {
   if (status === "sent") {
     return (
       <div role="status" className="border border-grafito p-10">
-        <Eyebrow>Solicitud recibida</Eyebrow>
-        <p className="t-h3 mt-4">Gracias. Tu proyecto ya está en buenas manos.</p>
-        <p className="mt-4 measure">
-          Te responderemos personalmente en un plazo de dos días laborables para conocer tu visión y
-          tu fecha de apertura.
-        </p>
+        <Eyebrow>{T.sentEyebrow}</Eyebrow>
+        <p className="t-h3 mt-4">{T.sentTitle}</p>
+        <p className="mt-4 measure">{T.sentText}</p>
       </div>
     );
   }
@@ -213,12 +214,12 @@ export function ContactForm() {
     <form onSubmit={onSubmit} noValidate className="grid gap-6 md:grid-cols-2">
       {/* Campo trampa anti-spam: invisible para personas, los bots suelen rellenarlo. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor="website">No rellenar</label>
+        <label htmlFor="website">{T.honeypot}</label>
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       {field(
         "nombre",
-        "Nombre",
+        T.name,
         <input
           id="nombre"
           name="nombre"
@@ -230,7 +231,7 @@ export function ContactForm() {
       )}
       {field(
         "email",
-        "Email profesional",
+        T.email,
         <input
           id="email"
           name="email"
@@ -243,7 +244,7 @@ export function ContactForm() {
       )}
       {field(
         "empresa",
-        "Empresa / estudio",
+        T.company,
         <input
           id="empresa"
           name="empresa"
@@ -255,7 +256,7 @@ export function ContactForm() {
       )}
       {field(
         "perfil",
-        "Perfil",
+        T.profile,
         <select
           id="perfil"
           name="perfil"
@@ -264,7 +265,7 @@ export function ContactForm() {
           {...aria("perfil")}
         >
           <option value="" disabled>
-            Selecciona
+            {T.profilePlaceholder}
           </option>
           {PERFILES.map((p) => (
             <option key={p.value} value={p.value}>
@@ -276,25 +277,49 @@ export function ContactForm() {
       <div className="md:col-span-2">
         {field(
           "descripcion",
-          "Descripción del proyecto",
+          T.description,
           <textarea
             id="descripcion"
             name="descripcion"
             rows={3}
             maxLength={3000}
             className="field resize-y"
-            placeholder="Hotel, número de habitaciones, ubicación y fecha de apertura prevista"
+            placeholder={T.descriptionPlaceholder}
             {...aria("descripcion")}
           />,
         )}
       </div>
-      <div className="flex flex-col items-start gap-4 md:col-span-2">
+      <div className="md:col-span-2">
+        <label htmlFor="privacidad" className="flex cursor-pointer items-start gap-3 text-[15px]">
+          <input
+            id="privacidad"
+            name="privacidad"
+            type="checkbox"
+            required
+            className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-grafito"
+            {...aria("privacidad")}
+          />
+          <span>
+            {T.privacyBefore}{" "}
+            <Link to={path("/politica-de-privacidad")} target="_blank" className="link-text">
+              {T.privacyLink}
+            </Link>
+            . <span aria-hidden>*</span>
+          </span>
+        </label>
+        {errors.privacidad && (
+          <p id="privacidad-err" className="mt-2 text-[14px] font-medium text-destructive">
+            {errors.privacidad}
+          </p>
+        )}
+      </div>
+      <div className="flex flex-col items-start gap-4 pt-4 md:col-span-2 md:pt-6">
         <button type="submit" className="btn-link" disabled={status === "sending"}>
-          {status === "sending" ? "Enviando…" : "Hablemos de tu proyecto"}
+          {status === "sending" ? T.sending : CTA_LABEL}
         </button>
         {status === "error" && (
           <p role="alert" className="text-[15px] font-medium text-destructive">
-            No hemos podido enviar tu solicitud. Inténtalo de nuevo en unos minutos.
+            {T.sendError}
           </p>
         )}
       </div>

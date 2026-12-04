@@ -7,16 +7,20 @@ export const SITE_URL = (import.meta.env["VITE_SITE_URL"] ?? "https://www.efilog
   "",
 );
 
+// Posicionamiento: título del hero, título de la portada en Google y lema del pie.
+export const TAGLINE = "Partners estratégicos en equipamiento Contract y Hospitality";
+
+export const HERO_SUBTITLE = "Creamos a medida y hacemos realidad la visión de tu proyecto.";
+
 export const ENTITY =
   "Efilogic es partner estratégico de FF&E y equipamiento contract para proyectos hoteleros, con sede en Las Palmas de Gran Canaria y más de 25 años de experiencia internacional.";
 
 export const CTA_LABEL = "Hablemos de tu proyecto";
 
 export const HOME_INTRO = {
-  title: "25 años de experiencia contract.",
+  title: "Más de 25 años de experiencia",
   paragraphs: [
-    "Efilogic nace en 2002 con un propósito claro: acompañar a profesionales de la hostelería y el diseño para dar forma a espacios únicos.",
-    "Hoy unimos criterio y creatividad con un método propio: aprovisionamiento global, consolidación y montaje en obra, con trazabilidad total en cada fase.",
+    "En Efilogic hacemos posible que lo que está en los planos ocurra en realidad, ajustándonos a tu visión, tus tiempos y cada pieza de mobiliario. Desde acompañarte en la selección hasta encargarnos de todo, tanto en la especificación como en el montaje.",
   ],
 };
 
@@ -41,7 +45,7 @@ export const SOLUTIONS = [
   },
   {
     slug: "banos-y-equipamiento",
-    title: "Baños y equipamiento",
+    title: "Equipamiento de baños",
     short:
       "Lavabos, encimeras, grifería, espejos y accesorios elegidos para el uso diario de un hotel.",
     points: ["Lavabos y encimeras", "Grifería", "Espejos y accesorios"],
@@ -69,7 +73,7 @@ export const SOLUTIONS = [
   },
   {
     slug: "restauracion",
-    title: "Restauración y equipamiento",
+    title: "Restauración y hostelería",
     short:
       "Mobiliario y equipamiento para restaurantes, bares y buffets, del comedor principal a la terraza.",
     points: ["Restaurantes", "Bares", "Buffets"],
@@ -108,12 +112,23 @@ export const SEARCH_PAGES = [
   { label: "Contacto", to: "/contacto" },
 ];
 
+/** Etiquetas del selector de idioma (iguales en los dos idiomas). */
+export const LANG_NAMES = { es: "Español", en: "English" } as const;
+
 // Datos de contacto de la sede (pie de página).
 export const SEDE = {
   phone: "928 26 62 01",
   phoneHref: "tel:+34928266201",
   email: "efilogic@efilogic.com",
   address: ["C. Nicolás Estévanez 53, Local Izquierdo", "35007 Las Palmas de Gran Canaria"],
+};
+
+// Sede en China (pie de página).
+export const SEDE_CHINA = {
+  address: [
+    "Xin Yue Hao Ting 127, Shafu Avenue, 1.ª planta",
+    "Longjiang, Shunde (Foshan), Guangdong, China",
+  ],
 };
 
 // Datos legales del titular de la web.
@@ -127,7 +142,7 @@ export const LEGAL_LINKS = [
   { label: "Aviso legal", to: "/aviso-legal" },
   { label: "Política de privacidad", to: "/politica-de-privacidad" },
   { label: "Política de cookies", to: "/politica-de-cookies" },
-] as const;
+];
 
 export type LegalSection = { title: string; paragraphs: string[] };
 
@@ -257,18 +272,19 @@ export const LEGAL_PAGES: Record<
 
 // Sustituir "#" por las URLs reales de cada red.
 export const SOCIALS = [
+  { key: "whatsapp", label: "WhatsApp", href: "https://wa.me/34928266201" },
   { key: "instagram", label: "Instagram", href: "https://www.instagram.com/efilogiccontract/" },
   { key: "linkedin", label: "LinkedIn", href: "#" },
 ] as const;
 
 export const SERVICES_INTRO = {
   eyebrow: "Gestión integral FF&E",
-  title: "Nuestras soluciones.",
+  title: "Nuestras soluciones",
   lead: "Mobiliario, baños, iluminación, textiles, exteriores y restauración: todo el equipamiento de tu hotel, bajo un único interlocutor.",
 };
 
 export const PROCESS_INTRO = {
-  title: "De la fábrica a tu última habitación.",
+  title: "De la fábrica a tu última habitación",
   lead: "Producción, logística y montaje bajo un mismo método, sin intermediarios.",
 };
 
@@ -718,4 +734,155 @@ export const PERFILES = [
   { value: "pm", label: "Project management / Expansión" },
   { value: "propiedad", label: "Propiedad / Cadena hotelera" },
   { value: "otro", label: "Otro" },
-] as const;
+];
+
+// --- Textos de la página Nosotros ---------------------------------------------
+export const ABOUT = {
+  title: "Nosotros",
+  imageAlt: "Restaurante de hotel terminado con luz natural",
+  heading: "Así trabajamos contigo",
+  paragraphs: [
+    "Desde 2002 operamos en cuatro continentes con control directo en cada fase, sin intermediarios entre el origen y la obra. Nacimos dominando la cadena de suministro global y evolucionamos hacia el equipamiento Contract y Hospitality.",
+    "Sabemos dónde fabricar cada pieza, cómo moverla y quién la instala. No dependemos de terceros para garantizarlo. Por eso podemos comprometer fechas, proteger presupuestos y entregar exactamente lo que el proyecto necesita, sin versiones aproximadas ni sorpresas en obra.",
+    "Nuestra filosofía es simple: crear a medida y hacer realidad la visión de tu proyecto.",
+  ],
+  howWeWorkTag: "Cómo trabajamos",
+  /** Ancla de la sección Cómo trabajamos (el menú enlaza a ella). */
+  howWeWorkAnchor: "como-trabajamos",
+};
+
+// --- Títulos y descripciones para Google (SEO) ---------------------------------
+export const PAGE_META = {
+  home: {
+    title: `Efilogic · ${TAGLINE}`,
+    description: `${TAGLINE}. ${HERO_SUBTITLE} ${ENTITY}`,
+  },
+  solutions: {
+    title: "Soluciones · FF&E y equipamiento hotelero a medida | Efilogic",
+    crumb: "Soluciones",
+    serviceType: "FF&E hotelero",
+  },
+  projects: {
+    title: "Proyectos · Hoteles equipados por Efilogic",
+    description:
+      "Proyectos de FF&E para aperturas y renovaciones hoteleras: cómo se equipó cada hotel, del primer plano a la llegada del primer huésped.",
+    crumb: "Proyectos",
+    projectTitle: (name: string) => `${name} · Caso FF&E | Efilogic`,
+    notFound: "Proyecto no disponible | Efilogic",
+  },
+  about: {
+    title: "Nosotros · Efilogic, partner FF&E en Las Palmas de Gran Canaria",
+    crumb: "Sobre Efilogic",
+  },
+  resources: {
+    title: "Recursos FF&E hotelero · Guías y calendario | Efilogic",
+    description:
+      "Guías, calendario FF&E para aperturas y artículos técnicos sobre equipamiento contract e instalación de mobiliario hotelero.",
+    crumb: "Recursos",
+    notFound: "Recurso no disponible | Efilogic",
+  },
+  contact: {
+    title: "Contacto · Proyectos FF&E hoteleros | Efilogic",
+    description:
+      "Cuéntanos tu proyecto y tu fecha de apertura. Efilogic, partner FF&E con sede en Las Palmas de Gran Canaria.",
+    crumb: "Contacto",
+  },
+  notFound: "Página no encontrada · Efilogic",
+};
+
+// --- Textos de la interfaz (botones, etiquetas, formularios…) -------------------
+export const UI = {
+  // Cabecera
+  skipToContent: "Saltar al contenido",
+  homeLabel: "Efilogic, inicio",
+  mainNav: "Principal",
+  mobileNav: "Menú móvil",
+  openMenu: "Abrir menú",
+  closeMenu: "Cerrar menú",
+  search: "Buscar",
+  searchLabel: "Buscar en Efilogic",
+  searchPlaceholder: "Soluciones, proyectos, recursos…",
+  noResults: "Sin resultados.",
+  language: "Idioma: español",
+  // Pie
+  footerNav: "Pie de página",
+  hqGranCanaria: "Sede Gran Canaria",
+  hqChina: "Sede China",
+  phonePrefix: "T.",
+  socials: "Redes sociales",
+  legalInfo: "Información legal",
+  copyright: "© 2027 Efilogic. Todos los derechos reservados.",
+  // Portada
+  aboutLink: "Sobre nosotros",
+  solutionsTitle: "Nuestras soluciones",
+  projectsTitle: "Proyectos",
+  allProjects: "Ver todos los proyectos",
+  viewProject: "Ver este proyecto",
+  carousel: "carrusel",
+  slide: "diapositiva",
+  slideOf: (i: number, n: number) => `${i} de ${n}`,
+  prevProject: "Proyecto anterior",
+  nextProject: "Proyecto siguiente",
+  projectAlt: (name: string, location: string) => `Proyecto ${name} en ${location}`,
+  trustedTitle: "La confianza de líderes del sector",
+  contactTag: "Contacto",
+  contactTitle: "Cuéntanos tu proyecto",
+  country: "España",
+  // Formulario
+  form: {
+    name: "Nombre",
+    email: "Email profesional",
+    company: "Empresa / estudio",
+    profile: "Perfil",
+    profilePlaceholder: "Selecciona",
+    description: "Descripción del proyecto",
+    descriptionPlaceholder: "Tipo de proyecto, ubicación, alcance y fecha prevista",
+    privacyBefore: "He leído y acepto la",
+    privacyLink: "política de privacidad",
+    honeypot: "No rellenar",
+    sending: "Enviando…",
+    sendError: "No hemos podido enviar tu solicitud. Inténtalo de nuevo en unos minutos.",
+    sentEyebrow: "Solicitud recibida",
+    sentTitle: "Gracias. Tu proyecto ya está en buenas manos.",
+    sentText:
+      "Te responderemos personalmente en un plazo de dos días laborables para conocer tu visión y tu fecha de apertura.",
+    errors: {
+      nombre: "Indica tu nombre.",
+      email: "Indica un email profesional válido.",
+      empresa: "Indica tu empresa o estudio.",
+      perfil: "Selecciona tu perfil.",
+      descripcion: "Cuéntanos algo más sobre tu proyecto.",
+      privacidad: "Debes aceptar la política de privacidad.",
+    },
+  },
+  // Páginas interiores
+  contactImageAlt: "Camas balinesas junto a la piscina del Valentin Somni, con vistas a la sierra",
+  faqTitle: "Preguntas frecuentes",
+  solutionAlt: (title: string) => `${title} en un hotel terminado`,
+  phaseAlt: (title: string) => `Fase de ${title.toLowerCase()} en un proyecto FF&E hotelero`,
+  phase: (n: number) => `Fase ${n}: `,
+  projectCardAlt: (name: string, location: string) => `Interior terminado de ${name}, ${location}`,
+  projectHeroAlt: (name: string, location: string) => `Vista general de ${name}, ${location}`,
+  gallery: "Galería",
+  galleryLabels: {
+    habitacion: "Habitación",
+    detalle: "Detalle de materiales",
+    zonaComun: "Zona común",
+    restaurante: "Restaurante",
+  },
+  photoOf: (label: string, name: string) => `${label} de ${name}`,
+  moreProjects: "Más proyectos",
+  resourcesTitle: "Conocimiento para tu próxima apertura",
+  resourceAlt: (title: string) => `Imagen editorial: ${title}`,
+  read: "Leer",
+  moreResources: "Más recursos",
+  imagePlaceholder: "Imagen de proyecto · sustituir",
+  lastUpdated: "Última actualización:",
+  dateLocale: "es-ES",
+  notFound: {
+    eyebrow: "Error 404",
+    title: "Esta página no existe",
+    text: "Puede que se haya movido. Vuelve al inicio para seguir explorando.",
+    back: "Volver al inicio",
+  },
+};
