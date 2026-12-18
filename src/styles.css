@@ -61,11 +61,13 @@
   --line: rgba(27, 31, 41, 0.12);
   --line-strong: rgba(27, 31, 41, 0.15);
   --line-inverse: rgba(255, 255, 255, 0.18);
+  /* Portada: negro puro, más denso solo arriba (menú) y abajo (titular). */
   --hero-shade: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--grafito) 38%, transparent),
-    color-mix(in srgb, var(--grafito) 18%, transparent) 45%,
-    color-mix(in srgb, var(--grafito) 76%, transparent)
+    rgb(0 0 0 / 0.28),
+    transparent 28%,
+    transparent 42%,
+    rgb(0 0 0 / 0.62)
   );
   --hero-shade-soft: linear-gradient(
     180deg,

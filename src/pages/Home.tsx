@@ -27,8 +27,8 @@ export function Home() {
     <div className="flex flex-col gap-4 md:gap-6">
       <section className="home-hero relative isolate overflow-hidden bg-grafito text-blanco">
         <HeroVideo />
-        {/* Capa oscura sobre el vídeo: más contraste para el texto y un tono más sobrio. */}
-        <div aria-hidden className="absolute inset-0 -z-10 bg-grafito/45" />
+        {/* Velo negro muy ligero sobre el vídeo, lo justo para leer el texto. */}
+        <div aria-hidden className="absolute inset-0 -z-10 bg-black/10" />
         <div aria-hidden className="hero-shade absolute inset-0 -z-10" />
         <div aria-hidden className="hero-vignette absolute inset-0 -z-10" />
         <div className="wrap flex h-full flex-col justify-end pb-10 pt-28 md:pb-16 md:pt-48">
