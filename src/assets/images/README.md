@@ -27,6 +27,9 @@ guarda el archivo en `src/assets/images/proyectos/melia-habana/hero.jpg`.
   de la página **Sobre Efilogic**. Anclas actuales: `estudio-previo`,
   `prototipado`, `control-calidad`, `logistica`, `instalacion`.
 - `sobre-efilogic/restaurante` — foto única de la página **Sobre Efilogic**.
+- `contacto/` — la foto de la página **Contacto** (`lobby-iluminacion-indirecta`, el lobby del Valentin Somni, bajo los
+  datos y a la altura del formulario). Se importa directamente en
+  `src/pages/Contact.tsx`.
 - `proyectos/<slug-del-proyecto>/hero` — foto principal del proyecto (se usa
   tanto en el listado de **Proyectos** como en la ficha del proyecto).
 - `proyectos/<slug-del-proyecto>/habitacion` — foto de habitación, en la
@@ -39,7 +42,9 @@ guarda el archivo en `src/assets/images/proyectos/melia-habana/hero.jpg`.
   nombre (usa `01-`, `02-`…). El nombre sin número se usa como texto
   alternativo, así que descríbelo: `01-terraza-vistas-mar.webp`.
   Proyectos publicados: `melia-trinidad-peninsula`, `sercotel-canteras`,
-  `valentin-somni`, `valentin-grand-park`, `arguineguin-park`. Los demás
+  `valentin-somni`, `valentin-grand-park`, `arguineguin-park`,
+  `hd-lobos-natura`, `melia-turquesa-hicacos`,
+  `pierre-vacances-puerto-de-la-luz`. Los demás
   esperan fotos en `PROJECTS_PENDIENTES` (`src/content/site.ts`): para
   reactivar uno, sube aquí sus fotos y mueve su ficha a `PROJECTS`.
 - `recursos/<slug-del-recurso>/portada` — foto de portada de cada recurso

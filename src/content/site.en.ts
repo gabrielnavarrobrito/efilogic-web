@@ -21,7 +21,7 @@ export const CTA_LABEL = "Let's talk about your project";
 export const HOME_INTRO = {
   title: "More than 25 years of experience",
   paragraphs: [
-    "At Efilogic, we make the idea behind your project a reality, adapting to your vision, your timeline and your imagination. From guiding you through the selection to taking care of everything, from specification to installation.",
+    "At Efilogic, we turn the idea behind a project into reality. We adapt to the vision, the timeline and your imagination, and we equip everything from turnkey projects to individual pieces.",
   ],
 };
 
@@ -358,6 +358,10 @@ export const PROJECTS: CaseStudy[] = [
       "09-columnas-con-apliques-lineales":
         "columns with linear wall lights and upholstered armchairs",
       "10-restaurante-con-botellero-de-pared": "restaurant with a floor-to-ceiling wine wall",
+      "11-zona-de-estar-con-sofas-de-madera":
+        "lounge with timber-framed sofas and rush-seat chairs",
+      "12-lobby-con-iluminacion-indirecta": "lobby with indirect lighting on ceilings and columns",
+      "13-habitacion-con-lamparas-de-fibra": "bedroom with woven pendant lights and a ceiling fan",
     },
   },
   {
@@ -430,6 +434,53 @@ export const PROJECTS: CaseStudy[] = [
       "03-buffet-con-lamparas-de-cuerda": "buffet with rope pendant lights and exposed bulbs",
       "04-tumbona-doble-junto-a-la-piscina": "double sun lounger by the pool",
       "05-tumbona-doble-entre-palmeras": "double sun lounger facing the pool, among palm trees",
+    },
+  },
+  {
+    slug: "melia-turquesa-hicacos",
+    name: "Meliá Turquesa Hicacos",
+    location: "Varadero, Cuba",
+    type: "4* all-inclusive hotel",
+    summary:
+      "A 4-star all-inclusive hotel on the beachfront in Varadero, on the Hicacos peninsula. Its guest room was built in full at the factory before series production.",
+    story: [
+      "On the Hicacos peninsula, with direct access to Varadero beach, the Meliá Turquesa Hicacos welcomes European and Canadian travellers who come for the sun and the sea.",
+      "Before series production, the guest room was built in full at the factory: bed with headboard and full-width shelf, solid wood bedside tables, open wardrobe in timber and steel, and a slatted divider with desk. Every piece was reviewed at full scale, alongside the others, before it travelled to Cuba.",
+    ],
+    figures: [
+      { value: "4*", label: "all-inclusive, on the beachfront" },
+      { value: "Varadero", label: "Hicacos peninsula, Cuba" },
+    ],
+    photoAlts: {
+      "01-mesilla-de-madera-maciza-y-lampara": "solid wood bedside table with a reading lamp",
+      "04-separador-de-listones-con-escritorio": "slatted timber divider with a desk",
+      "05-cama-con-cabecero-y-balda-corrida": "bed with a timber headboard and full-width shelf",
+    },
+  },
+  {
+    slug: "pierre-vacances-puerto-de-la-luz",
+    name: "Pierre & Vacances Puerto de La Luz",
+    location: "Las Palmas de Gran Canaria",
+    type: "3* hotel",
+    summary:
+      "A 3-star city hotel in La Isleta, facing the Port of La Luz and a few minutes from Las Canteras beach. A turnkey project by Efilogic.",
+    story: [
+      "Facing the Port of La Luz and Las Nieves, the hotel moves to the rhythm of the ships: cruise passengers, crews and business travellers, a short walk from Las Canteras beach.",
+      "Efilogic delivered it turnkey: guest rooms with upholstered headboards, slatted panels and integrated warm lighting; matt black bathrooms with backlit mirrors; desks and terraces open to the port. One point of contact for all the FF&E, from specification to installation.",
+    ],
+    figures: [
+      { value: "3*", label: "city hotel facing the Port of La Luz" },
+      { value: "Turnkey", label: "full FF&E, from specification to installation" },
+    ],
+    photoAlts: {
+      "01-habitacion-con-paneles-de-listones":
+        "guest room with an upholstered headboard, slatted panels and port views",
+      "02-bano-negro-con-espejo-retroiluminado": "matt black bathroom with a round backlit mirror",
+      "03-escritorio-con-espejo-redondo": "black desk with a round mirror and reading lamp",
+      "04-habitacion-con-techo-geometrico-y-lampara-de-aro":
+        "guest room with a geometric ceiling, gold hoop pendant and work area",
+      "05-cabecero-con-paneles-negros-y-apliques":
+        "bed framed by black slatted panels, a geometric ceiling and globe wall lights",
     },
   },
 ];
@@ -567,6 +618,7 @@ export const UI = {
   hqGranCanaria: "Gran Canaria office",
   hqChina: "China office",
   phonePrefix: "T.",
+  contactImageAlt: "Valentin Somni lobby with indirect lighting on ceilings and columns",
   socials: "Social media",
   legalInfo: "Legal information",
   copyright: "© 2027 Efilogic. All rights reserved.",

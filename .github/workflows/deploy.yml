@@ -68,3 +68,52 @@ jobs:
             **/.git*/**
             **/node_modules/**
             backup_wp/**
+
+      # Configuración privada del formulario (clave de Resend y destinatario).
+      # Se genera en el runner a partir de los secrets de GitHub y se sube a la
+      # raíz de la cuenta, FUERA de /www/, donde contact.php la busca y nadie
+      # puede descargarla. Si los secrets no existen, este paso no hace nada y
+      # se conserva el efilogic-config.php que haya en el servidor.
+      - name: Generar configuración privada del formulario
+        id: contactcfg
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          CONTACT_TO: ${{ secrets.CONTACT_TO }}
+          CONTACT_FROM: ${{ secrets.CONTACT_FROM }}
+          RATE_LIMIT_SALT: ${{ secrets.RATE_LIMIT_SALT }}
+        run: |
+          if [ -z "$RESEND_API_KEY" ] || [ -z "$CONTACT_TO" ]; then
+            echo "Sin secrets RESEND_API_KEY/CONTACT_TO: no se toca la configuración del servidor."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/private"
+          node -e '
+            const fs = require("fs");
+            const crypto = require("crypto");
+            const q = (v) => "\x27" + String(v).replace(/\\/g, "\\\\").replace(/\x27/g, "\\\x27") + "\x27";
+            const cfg = {
+              RESEND_API_KEY: process.env.RESEND_API_KEY,
+              CONTACT_TO: process.env.CONTACT_TO,
+              CONTACT_FROM: process.env.CONTACT_FROM || "Web Efilogic <web@efilogic.com>",
+              ALLOWED_ORIGINS: "https://www.efilogic.com,https://efilogic.com",
+              RATE_LIMIT_SALT: process.env.RATE_LIMIT_SALT || crypto.randomBytes(24).toString("hex"),
+            };
+            const body = Object.entries(cfg).map(([k, v]) => "  " + q(k) + " => " + q(v) + ",").join("\n");
+            fs.writeFileSync(process.argv[1], "<?php\nreturn [\n" + body + "\n];\n", { mode: 0o600 });
+          ' "$RUNNER_TEMP/private/efilogic-config.php"
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+
+      - name: Subir configuración privada (fuera de www)
+        if: steps.contactcfg.outputs.ready == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@8a24039354ee91000cb948cb4a1dbdf1a1b94a3c # v4.3.4
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ${{ runner.temp }}/private/
+          server-dir: /
+          state-name: .ftp-deploy-config-state.json
+          protocol: ftps
+          port: 21
+          dangerous-clean-slate: false

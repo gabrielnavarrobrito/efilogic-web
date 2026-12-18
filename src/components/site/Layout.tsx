@@ -3,7 +3,7 @@ import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { useEffect, useState, type FocusEvent } from "react";
 import { Logo } from "./Logo";
 import { LANG_NAMES, SOCIALS, type MenuLink } from "@/content/site";
-import { LANGS, switchLangPath, useContent, type Lang } from "@/lib/i18n";
+import { LANGS, spanishPath, switchLangPath, useContent, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 // Desplegables de escritorio: qué enlaces muestra cada uno (por la ruta del
@@ -91,7 +91,17 @@ export function Header() {
     >
       <div className="wrap flex h-[72px] items-center justify-between gap-4">
         <Link to={path("/")} aria-label={UI.homeLabel} className="py-2">
-          <Logo variant={transparent || megaOpen ? "white" : "graphite"} className="h-10 md:h-11" />
+          {/* En Contacto, el logotipo va en saffron (sobre fondo blanco). */}
+          <Logo
+            variant={
+              transparent || megaOpen
+                ? "white"
+                : spanishPath(pathname) === "/contacto"
+                  ? "saffron"
+                  : "graphite"
+            }
+            className="h-10 md:h-11"
+          />
         </Link>
 
         <nav aria-label={UI.mainNav} className="hidden lg:block">
@@ -277,6 +287,10 @@ export function Header() {
 
 export function Footer() {
   const { LEGAL_LINKS, MENU, SEDE, SEDE_CHINA, TAGLINE, UI, path } = useContent();
+  const contactItem = MENU.find((m) => m.to === "/contacto");
+  const aboutItem = MENU.find((m) => m.to === "/sobre-efilogic")?.children?.find(
+    (c) => c.to === "/sobre-efilogic" && !c.hash,
+  );
   return (
     <footer className="relative isolate overflow-hidden bg-grafito text-blanco">
       <div className="wrap py-20 md:py-24">
@@ -285,43 +299,12 @@ export function Footer() {
             <Logo variant="white" className="h-10 md:h-12" />
             <p className="mt-8 max-w-sm text-[15px] leading-relaxed">{TAGLINE}.</p>
           </div>
-          <nav aria-label={UI.footerNav} className="md:col-span-2">
-            {MENU.filter((m) => m.to === "/sobre-efilogic").map((m) => (
-              <div key={m.label}>
-                <p className="t-eyebrow mb-5">{m.label}</p>
-                <ul className="space-y-3 text-[15px]">
-                  {m.children?.map((c) => (
-                    <li key={c.label}>
-                      <Link
-                        to={path(c.to)}
-                        {...(c.hash ? { hash: c.hash } : {})}
-                        className="draw-line"
-                      >
-                        {c.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </nav>
           <address className="text-[15px] not-italic md:col-span-3">
             <p className="t-eyebrow mb-5">{UI.hqGranCanaria}</p>
             <p className="leading-relaxed">
               {SEDE.address[0]}
               <br />
               {SEDE.address[1]}
-            </p>
-            <p className="mt-4">
-              {UI.phonePrefix}{" "}
-              <a href={SEDE.phoneHref} className="draw-line">
-                {SEDE.phone}
-              </a>
-            </p>
-            <p className="mt-3">
-              <a href={`mailto:${SEDE.email}`} className="draw-line">
-                {SEDE.email}
-              </a>
             </p>
           </address>
           <div className="text-[15px] md:col-span-3">
@@ -333,6 +316,29 @@ export function Footer() {
                 {SEDE_CHINA.address[1]}
               </p>
             </address>
+          </div>
+          {/* Contacto: Sobre Efilogic, teléfono, email y redes. */}
+          <nav aria-label={UI.footerNav} className="text-[15px] md:col-span-2">
+            <p className="t-eyebrow mb-5">{contactItem?.label}</p>
+            <ul className="space-y-3">
+              {aboutItem && (
+                <li>
+                  <Link to={path(aboutItem.to)} className="draw-line">
+                    {aboutItem.label}
+                  </Link>
+                </li>
+              )}
+              <li>
+                <a href={SEDE.phoneHref} className="draw-line">
+                  {UI.phonePrefix} {SEDE.phone}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${SEDE.email}`} className="draw-line">
+                  {SEDE.email}
+                </a>
+              </li>
+            </ul>
             <ul className="mt-8 flex gap-5" aria-label={UI.socials}>
               {SOCIALS.map((s) => (
                 <li key={s.key}>
@@ -348,7 +354,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
         </div>
         <div className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-ambar pt-8 md:flex-row md:items-center">
           <p className="text-[13px]">{UI.copyright}</p>

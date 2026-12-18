@@ -22,7 +22,7 @@ export const CTA_LABEL = "Hablemos de tu proyecto";
 export const HOME_INTRO = {
   title: "Más de 25 años de experiencia",
   paragraphs: [
-    "En Efilogic hacemos posible que la idea de tu proyecto se haga realidad, ajustándonos a tu visión, tus tiempos y tu imaginación. Desde acompañarte en la selección hasta encargarnos de todo, tanto en la especificación como en el montaje.",
+    "En Efilogic hacemos posible que la idea de un proyecto se haga realidad. Nos ajustamos a la visión, los tiempos y tu imaginación, y equipamos desde proyectos llave en mano hasta piezas específicas.",
   ],
 };
 
@@ -424,6 +424,10 @@ export const PROJECTS: CaseStudy[] = [
       "09-columnas-con-apliques-lineales": "columnas con apliques lineales y butacas tapizadas",
       "10-restaurante-con-botellero-de-pared":
         "restaurante con botellero de pared de suelo a techo",
+      "11-zona-de-estar-con-sofas-de-madera": "zona de estar con sofás de madera y sillas de enea",
+      "12-lobby-con-iluminacion-indirecta": "lobby con iluminación indirecta en techos y columnas",
+      "13-habitacion-con-lamparas-de-fibra":
+        "habitación con lámparas de fibra y ventilador de techo",
     },
   },
   {
@@ -499,6 +503,56 @@ export const PROJECTS: CaseStudy[] = [
       "05-tumbona-doble-entre-palmeras": "tumbona doble frente a la piscina, entre palmeras",
     },
   },
+  {
+    slug: "melia-turquesa-hicacos",
+    name: "Meliá Turquesa Hicacos",
+    location: "Varadero, Cuba",
+    type: "Hotel 4* todo incluido",
+    summary:
+      "Un 4 estrellas todo incluido en primera línea de la playa de Varadero, en la península de Hicacos. Su habitación se montó completa en fábrica antes de producir la serie.",
+    story: [
+      "En la península de Hicacos, con acceso directo a la playa de Varadero, el Meliá Turquesa Hicacos recibe a viajeros europeos y canadienses que vienen a por sol y mar.",
+      "Antes de fabricar la serie, la habitación se levantó completa en fábrica: cama con cabecero y balda corrida, mesillas de madera maciza, armario abierto de madera y acero, y separador de listones con escritorio. Cada pieza se revisó a escala real, junto a las demás, antes de viajar a Cuba.",
+    ],
+    figures: [
+      { value: "4*", label: "todo incluido, en primera línea de playa" },
+      { value: "Varadero", label: "península de Hicacos, Cuba" },
+    ],
+    photoAlts: {
+      "01-mesilla-de-madera-maciza-y-lampara":
+        "mesilla de madera maciza con lámpara de lectura junto a la cama",
+      "04-separador-de-listones-con-escritorio": "separador de listones de madera con escritorio",
+      "05-cama-con-cabecero-y-balda-corrida": "cama con cabecero de madera y balda corrida",
+    },
+  },
+  {
+    slug: "pierre-vacances-puerto-de-la-luz",
+    name: "Pierre & Vacances Puerto de La Luz",
+    location: "Las Palmas de Gran Canaria",
+    type: "Hotel 3*",
+    summary:
+      "Un hotel urbano de 3 estrellas en La Isleta, frente al Puerto de La Luz y a pocos minutos de la playa de Las Canteras. Un proyecto llave en mano de Efilogic.",
+    story: [
+      "Frente al Puerto de La Luz y de Las Nieves, el hotel vive al ritmo de los barcos: pasajeros de crucero, tripulaciones y viajeros de negocios, a un paseo de la playa de Las Canteras.",
+      "Efilogic lo equipó llave en mano: habitaciones con cabecero tapizado, paneles de listones y luz cálida integrada; baños en negro mate con espejos retroiluminados; escritorios y terrazas abiertas al puerto. Un solo interlocutor para todo el equipamiento, de la especificación al montaje.",
+    ],
+    figures: [
+      { value: "3*", label: "hotel urbano frente al Puerto de La Luz" },
+      { value: "Llave en mano", label: "equipamiento completo, de la especificación al montaje" },
+    ],
+    photoAlts: {
+      "01-habitacion-con-paneles-de-listones":
+        "habitación con cabecero tapizado, paneles de listones y vistas al puerto",
+      "02-bano-negro-con-espejo-retroiluminado":
+        "baño en negro mate con espejo redondo retroiluminado",
+      "03-escritorio-con-espejo-redondo":
+        "escritorio negro con espejo redondo y lámpara de lectura",
+      "04-habitacion-con-techo-geometrico-y-lampara-de-aro":
+        "habitación con techo geométrico, lámpara de aro dorado y zona de trabajo",
+      "05-cabecero-con-paneles-negros-y-apliques":
+        "cama con paneles negros de listones, techo geométrico y apliques de globo",
+    },
+  },
 ];
 
 // Proyectos apartados hasta tener fotos reales: no se publican (ni ficha, ni
@@ -521,38 +575,6 @@ export const PROJECTS_PENDIENTES: CaseStudy[] = [
       { value: "5*", label: "en Miramar, La Habana" },
       { value: "397", label: "habitaciones" },
       { value: "MICE", label: "congresos, eventos y lujo corporativo" },
-    ],
-  },
-  {
-    slug: "hotel-turquesa",
-    name: "Hotel Turquesa",
-    location: "Varadero, Cuba",
-    type: "Hotel 4* todo incluido",
-    summary:
-      "Un 4 estrellas todo incluido en primera línea de la playa de Varadero, en la península de Hicacos.",
-    story: [
-      "En la península de Hicacos, con acceso directo a la playa de Varadero, el Hotel Turquesa recibe a viajeros europeos y canadienses que vienen a por sol y mar.",
-      "Un todo incluido en primera línea pide un equipamiento que resista la sal, el sol y el uso continuo, del restaurante a la tumbona.",
-    ],
-    figures: [
-      { value: "4*", label: "todo incluido, en primera línea de playa" },
-      { value: "Varadero", label: "península de Hicacos, Cuba" },
-    ],
-  },
-  {
-    slug: "sercotel-puerto-de-la-luz",
-    name: "Sercotel Puerto de la Luz",
-    location: "Las Palmas de Gran Canaria",
-    type: "Hotel urbano",
-    summary:
-      "Un hotel urbano en La Isleta, a pocos pasos del Puerto de La Luz, para pasajeros de crucero, tripulaciones y viajeros de negocios.",
-    story: [
-      "Junto al Puerto de La Luz y de Las Nieves, el Sercotel Puerto de la Luz vive al ritmo de los barcos: pasajeros de crucero, tripulaciones y profesionales del entorno portuario.",
-      "Sus habitaciones tienen que ser funcionales y aguantar una rotación alta, con un equipamiento pensado para estancias cortas que se suceden sin pausa.",
-    ],
-    figures: [
-      { value: "Urbano", label: "cruceros, tripulaciones y viaje de negocios" },
-      { value: "La Isleta", label: "junto al Puerto de La Luz y de Las Nieves" },
     ],
   },
   {
@@ -822,6 +844,7 @@ export const UI = {
   hqGranCanaria: "Sede Gran Canaria",
   hqChina: "Sede China",
   phonePrefix: "T.",
+  contactImageAlt: "Lobby del Valentin Somni con iluminación indirecta en techos y columnas",
   socials: "Redes sociales",
   legalInfo: "Información legal",
   copyright: "© 2027 Efilogic. Todos los derechos reservados.",

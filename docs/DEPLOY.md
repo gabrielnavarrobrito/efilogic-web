@@ -42,6 +42,23 @@ Necesita tres secrets en GitHub (Settings → Secrets and variables → Actions)
 cuenta cuya carpeta `www` publica efilogic.com; la cuenta `efilogic-market`
 tiene otra `www` que el dominio no sirve.
 
+### Formulario de contacto: secrets de Resend
+
+El despliegue también crea `efilogic-config.php` a partir de estos secrets y lo
+sube a la raíz de la cuenta FTP, junto a `www/` (fuera de la parte pública):
+
+| Secret | Obligatorio | Valor |
+|---|---|---|
+| `RESEND_API_KEY` | Sí | Clave de Resend (`re_…`) con permiso *Sending access* |
+| `CONTACT_TO` | Sí | Email que recibe las solicitudes (varios, separados por comas) |
+| `CONTACT_FROM` | No | Remitente; por defecto `Web Efilogic <web@efilogic.com>` (dominio verificado en Resend) |
+| `RATE_LIMIT_SALT` | No | Cadena aleatoria larga; si falta, se genera en cada despliegue |
+
+Si faltan `RESEND_API_KEY` o `CONTACT_TO`, el paso se salta y se conserva el
+`efilogic-config.php` que haya en el servidor (por ejemplo, uno subido a mano
+según el apartado 2). Sin ninguno de los dos, el formulario responde
+`not_configured` y la web muestra «No hemos podido enviar tu solicitud».
+
 ## 3b. Subida manual (si el despliegue automático no está disponible)
 
 ```sh

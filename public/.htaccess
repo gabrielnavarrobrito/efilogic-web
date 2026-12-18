@@ -39,8 +39,14 @@ ServerSignature Off
   RewriteRule ^para-disenadores/?$ https://www.efilogic.com/servicios-ffe [L,R=301]
   RewriteRule ^para-compras-y-pm/?$ https://www.efilogic.com/servicios-ffe [L,R=301]
 
+  # Hotel Turquesa pasó a llamarse Meliá Turquesa Hicacos
+  RewriteRule ^proyectos/hotel-turquesa/?$ https://www.efilogic.com/proyectos/melia-turquesa-hicacos [L,R=301]
+
+  # Sercotel Puerto de la Luz pasó a llamarse Pierre & Vacances Puerto de La Luz
+  RewriteRule ^proyectos/sercotel-puerto-de-la-luz/?$ https://www.efilogic.com/proyectos/pierre-vacances-puerto-de-la-luz [L,R=301]
+
   # Proyectos apartados hasta tener fotos (temporal: volverán a publicarse)
-  RewriteRule ^proyectos/(melia-habana|hotel-turquesa|sercotel-puerto-de-la-luz|hd-sensarena|beatriz-costa-teguise|hl-rondo|hd-parque-cristobal|don-gregory-by-dunas|suites-villas-by-dunas|mirador-maspalomas-by-dunas)/?$ https://www.efilogic.com/proyectos [L,R=302]
+  RewriteRule ^proyectos/(melia-habana|hd-sensarena|beatriz-costa-teguise|hl-rondo|hd-parque-cristobal|don-gregory-by-dunas|suites-villas-by-dunas|mirador-maspalomas-by-dunas)/?$ https://www.efilogic.com/proyectos [L,R=302]
 
   # Quita la barra final (/proyectos/ -> /proyectos) para no duplicar URLs
   RewriteCond %{REQUEST_FILENAME} !-f
